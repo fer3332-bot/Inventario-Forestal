@@ -1,0 +1,16 @@
+{
+  "name": "Inventario Forestal Vial · Hoja de campo",
+  "short_name": "Inv. Forestal",
+  "description": "Hoja de campo digital para marcación e inventario forestal al 100% en derecho de vía (Plan de Salvamento ICF / SIT).",
+  "lang": "es-HN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f2",
+  "theme_color": "#17402f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
