@@ -6,487 +6,318 @@
 <meta name="theme-color" content="#17402f">
 <title>Hoja de campo forestal</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Inv. Forestal">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: libreta de campo impermeable, clara y directa, legible bajo el sol.
-   IDEA: la hoja de campo del Anexo del manual, convertida en formulario de cuadrilla.
-   PICTURE: el fuste con el número correlativo pintado en azul/celeste encabeza cada registro.
-   COLOUR and TYPE: verde bosque dominante, blanco papel, azul pintura de acento, rojo estaca para errores; Barlow Condensed + Barlow.
-   LAYOUT: una columna en el teléfono, dos columnas en tableta; pestañas fijas arriba. */
-:root{color-scheme:light dark;
---bg:light-dark(#f4f6f2,#0e1512);--card:light-dark(#ffffff,#16211c);--ink:light-dark(#14211b,#e7eee9);--mut:light-dark(#5b6b62,#9db0a5);
---line:light-dark(#d5ddd7,#2a3a32);--forest:#17402f;--forest2:light-dark(#1f5a41,#2f7a59);--blue:#1592d1;--blueInk:light-dark(#0b6aa0,#59bdf0);
---red:light-dark(#b8322a,#ff7b6f);--amber:light-dark(#8a5a00,#f0bb52);--ok:light-dark(#1f7a4a,#5fd396);--field:light-dark(#fbfcfa,#101a15)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#f2f5f1;--card:#fff;--ink:#14211b;--mut:#5b6b62;--line:#d3dcd5;--forest:#17402f;--blue:#1592d1;--red:#b8322a;--amber:#8a5a00;--ok:#1f7a4a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:64px}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-.top{background:var(--forest);color:#fff;padding:14px max(4vw,14px) 0;position:sticky;top:0;z-index:5}
-.top .row1{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.top h1{font-size:26px}.top small{display:block;font:500 13px Barlow;opacity:.8}
-.pill{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
-.pill.ok{background:#2f7a59}.pill.warn{background:#8a5a00}
-.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
-.tabs button{flex:none;background:none;border:0;color:#cfe3d8;font:600 16px Barlow;padding:10px 14px;min-height:44px;border-bottom:3px solid transparent;cursor:pointer}
-.tabs button[aria-selected=true]{color:#fff;border-color:var(--blue)}
-.ctx{background:var(--forest2);color:#fff;padding:8px max(4vw,14px);display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
-.ctx select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);min-height:40px;font-size:15px;max-width:100%}
-.ctx select option{color:#000}
-main{max-width:1100px;margin:0 auto;padding:16px max(4vw,12px)}
-.view{display:none}.view.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
-.card h2{font-size:24px;margin-bottom:4px}.card .sub{color:var(--mut);font-size:14px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
-label.f span.h{font-weight:400;font-size:13px}
-input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:8px;padding:10px;min-height:46px;width:100%}
-textarea{min-height:70px;resize:vertical}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:30px}
+header{background:var(--forest);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;line-height:1.15}header h1 small{display:block;font-weight:400;font-size:12px;opacity:.8}
+#gps{font-size:13px;padding:5px 10px;border-radius:99px;background:#8a5a00;white-space:nowrap}
+#gps.ok{background:#2f7a59}#gps.bad{background:#b8322a}
+main{max-width:760px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+details.card summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+details.card summary::after{content:"Editar";font-weight:500;font-size:14px;color:var(--blue)}details[open].card summary::after{content:"Cerrar"}
+#hdrSum{font-weight:400;font-size:13px;color:var(--mut);display:block}
+h2{font-size:22px;margin:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600;color:var(--mut)}
+input,select,textarea{font:16px system-ui,sans-serif;color:var(--ink);background:#fbfcfa;border:1.5px solid var(--line);border-radius:8px;padding:10px;min-height:46px;width:100%}
+textarea{min-height:56px}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 input.bad{border-color:var(--red)}
-.btn{font:600 16px Barlow;min-height:46px;padding:10px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;min-height:46px}
+.seg button{flex:1;border:0;background:#fbfcfa;font:600 16px system-ui;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--forest);color:#fff}
+.btn{font:600 16px system-ui;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .btn.pri{background:var(--forest);border-color:var(--forest);color:#fff}
 .btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.dan{color:var(--red);border-color:var(--red)}
-.btn:disabled{opacity:.5}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;min-height:46px;border:0;background:var(--field);color:var(--ink);font:600 16px Barlow;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--forest);color:#fff}
-.chks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px}
-.chk{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-size:15px;cursor:pointer}
-.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--forest2)}
-.trunk{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.trunk svg{flex:none}
-.trunk h2{font-size:30px}
-.calc{display:flex;gap:18px;flex-wrap:wrap;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--blue) 12%,transparent);font-size:15px;margin-top:10px}
-.calc b{font-size:20px;font-family:"Barlow Condensed";color:var(--blueInk)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row .btn{flex:1 1 140px}
+.top{display:flex;align-items:center;gap:12px}
+.badge{background:var(--blue);color:#fff;font-weight:800;font-size:22px;border-radius:8px;padding:4px 12px;min-width:64px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:flex;flex-direction:row;align-items:center;color:var(--ink);font-weight:500;gap:6px;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;min-height:42px;font-size:14px;background:#fbfcfa}
+.chip input{width:20px;height:20px;min-height:0;accent-color:var(--forest)}
+#photoBox{margin-top:12px;border:2px dashed var(--line);border-radius:10px;padding:10px;text-align:center}
+#prev{max-width:100%;border-radius:6px;display:none;margin:0 auto}
 .hint{font-size:13px;color:var(--mut);font-weight:400}
-.warnline{font-size:14px;color:var(--amber);margin-top:6px}
-.errline{font-size:14px;color:var(--red);margin-top:6px}
-fieldset{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0 0}
-legend{font:700 18px "Barlow Condensed";padding:0 6px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;border-bottom:2px solid var(--line);padding:8px 6px}
-td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.click{cursor:pointer}tr.click:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
-.num{display:inline-block;min-width:2.4em;text-align:center;font:700 17px "Barlow Condensed";color:#fff;background:var(--blue);border-radius:6px;padding:1px 6px}
-.tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 6px;margin:1px 2px 1px 0;background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
-.tag.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
-.tag.err{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:16px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.kpi b{display:block;font:700 clamp(28px,6vw,38px)/1 "Barlow Condensed";color:var(--forest2)}
-.kpi span{font-size:14px;color:var(--mut)}
-.kpi.big{background:var(--forest);color:#fff;border-color:var(--forest)}.kpi.big b{color:#fff}.kpi.big span{color:#cfe3d8}
-.qc li{margin-bottom:6px}.qc a{color:var(--blueInk);cursor:pointer;text-decoration:underline}
+.msg{font-size:14px;margin-top:8px}.msg.err{color:var(--red)}.msg.warn{color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--forest);color:#fff;font-size:12px;padding:6px 4px;text-align:left}
+td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:active{background:#e6f3fb}
 .scroll{overflow-x:auto}
-.empty{color:var(--mut);text-align:center;padding:24px}
-.remind{position:fixed;left:0;right:0;bottom:0;background:var(--forest);color:#e3efe8;font-size:13px;padding:8px max(4vw,12px);z-index:4;display:flex;gap:14px;flex-wrap:wrap;line-height:1.3}
-.remind i{font-style:normal;white-space:nowrap}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
-#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#0d1f17;color:#fff;padding:12px 16px;border-radius:10px;font-size:15px;display:none;z-index:9;max-width:92vw;gap:12px;align-items:center}
-#toast button{background:none;border:0;color:#7fd0ff;font:600 15px Barlow;cursor:pointer;min-height:36px}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
-#modal .box{background:var(--card);border-radius:12px;padding:20px;max-width:420px;width:100%}
-#modal p{margin:0 0 16px}
-@media(max-width:600px){.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.top h1{font-size:22px}
-table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.view.on{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+.empty{color:var(--mut);text-align:center;padding:18px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0d1f17;color:#fff;padding:12px 16px;border-radius:10px;font-size:15px;display:none;z-index:9;max-width:92vw}
+/* formato imprimible */
+#fmt{display:none;background:#fff;color:#000;position:fixed;inset:0;overflow:auto;z-index:20;padding:12px;font:11px Arial,sans-serif}
+#fmt .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:15px}
+#fmt h3{font-size:13px;margin:0;background:#17402f;color:#fff;padding:6px 8px}
+#fmt .hd{display:grid;grid-template-columns:1fr 1fr;border:1px solid #000;border-top:0}
+#fmt .hd div{border-bottom:1px solid #999;padding:4px 6px}#fmt .hd div:nth-child(odd){border-right:1px solid #999}
+#fmt table{font-size:10.5px;margin-top:8px}#fmt th{border:1px solid #000;font-size:10px;text-align:center}#fmt td{border:1px solid #000;padding:3px;height:20px}
+#fmt .ft{margin-top:8px;font-size:10px;border:1px solid #000;padding:5px;background:#eef5f1}
+#fmt .sg{display:flex;justify-content:space-between;margin-top:30px}#fmt .sg span{border-top:1px solid #000;width:30%;text-align:center;padding-top:3px}
+#fmt .ph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#fmt .ph img{width:100%;border:1px solid #000}#fmt .ph figure{margin:0;break-inside:avoid}#fmt figcaption{font-size:10px}
+#fmt .pb{break-before:page;page-break-before:always}
+@media(max-width:520px){.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media print{@page{size:A4 landscape;margin:9mm}body{padding:0;background:#fff}body>*:not(#fmt){display:none!important}#fmt{display:block!important;position:static;padding:0;overflow:visible}#fmt .bar{display:none}#fmt th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top">
-  <div class="row1">
-    <h1>Inventario forestal al 100%<small>Hoja de campo · marcación en derecho de vía (ICF / SIT)</small></h1>
-    <span id="sync" class="pill">Guardado en este dispositivo</span>
-  </div>
-  <nav class="tabs" role="tablist">
-    <button data-v="arb" aria-selected="true">Árboles</button>
-    <button data-v="enc" aria-selected="false">Encabezado</button>
-    <button data-v="pts" aria-selected="false">Límites y puntos</button>
-    <button data-v="res" aria-selected="false">Resumen y control</button>
-    <button data-v="exp" aria-selected="false">Exportar</button>
-  </nav>
-</header>
-<div class="ctx">
-  <label>Inventario <select id="selInv" aria-label="Inventario"></select></label>
-  <label>Hoja <select id="selHoja" aria-label="Hoja de campo"></select></label>
-  <button class="btn" id="bNewHoja" style="min-height:40px;padding:6px 12px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)">+ Nueva hoja</button>
-</div>
+<header><h1>Hoja de campo · Inventario forestal<small>Anexo · Censo al 100% · UTM WGS84 16N</small></h1><span id="gps">GPS: buscando…</span></header>
 <main>
-<!-- ÁRBOLES -->
-<section class="view on" id="v-arb">
-  <div class="card">
-    <div class="trunk">
-      <svg width="62" height="76" viewBox="0 0 62 76" aria-hidden="true"><rect x="10" y="0" width="42" height="76" rx="6" fill="#6b4a32"/><path d="M18 4v68M30 2v72M43 6v64" stroke="#55392600" stroke-width="2"/><path d="M16 10c3 10-2 20 1 30s-2 20 0 30M44 6c-2 12 3 22 0 34s2 20 0 30" stroke="#4f3524" stroke-width="2" fill="none"/><rect x="13" y="24" width="36" height="22" rx="4" fill="#1592d1"/><text id="svgNum" x="31" y="40.5" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="16" fill="#fff">1</text><circle cx="31" cy="68" r="4" fill="#1592d1"/></svg>
-      <div><h2 id="formTitle">Árbol N° 1</h2><div class="hint" id="formSub">Número azul a 1.30 m mirando a la vía + punto testigo en la base</div></div>
-    </div>
-    <form id="tf" autocomplete="off">
-      <div class="g3">
-        <label class="f">N° árbol<input id="t-num" type="number" inputmode="numeric" min="1" required></label>
-        <label class="f">Estación (Km)<input id="t-est" placeholder="0+070" inputmode="text"><span class="h" id="estHint"></span></label>
-        <label class="f">Dist. al eje (m)<input id="t-dist" type="number" inputmode="decimal" step="0.1" min="0" placeholder="opcional"></label>
-      </div>
-      <div class="g2" style="margin-top:10px">
-        <div><div class="f" style="font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px">Lado (I/D)</div>
-          <div class="seg" id="t-lado"><button type="button" data-val="I">Izquierdo</button><button type="button" data-val="D">Derecho</button></div></div>
-        <div><div style="font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px">Acción</div>
-          <div class="seg" id="t-acc"><button type="button" data-val="Extraer">Extraer</button><button type="button" data-val="Podar">Podar</button></div></div>
-      </div>
-      <div class="g2" style="margin-top:10px">
-        <label class="f">Nombre común<input id="t-com" list="dlSp" required></label>
-        <label class="f">Nombre científico<input id="t-cie" list="dlCie" style="font-style:italic"></label>
-      </div>
-      <div id="spNote" class="warnline" hidden></div>
-      <div class="g3" style="margin-top:10px">
-        <label class="f">DAP (cm)<input id="t-dap" type="number" inputmode="numeric" step="1" min="10" required><span class="h">a 1.30 m, entero, ≥ 10</span></label>
-        <label class="f">Altura comercial H (m)<input id="t-h" type="number" inputmode="decimal" step="0.1" min="0"><span class="h">base a 1.ª bifurcación</span></label>
-        <label class="f">Condición de medición<select id="t-med">
-          <option>Terreno plano</option><option>Talud (lado superior)</option><option>Bifurcado bajo 1.30 m</option><option>Con gambas (30 cm arriba)</option><option>Inclinado (1.30 m a lo largo del eje)</option></select></label>
-      </div>
-      <div class="calc"><span>Área basal G <b id="cG">—</b> m²</span><span>Volumen V <b id="cV">—</b> m³</span><span class="hint">V = DAP² × 0.00007854 × H × 0.5</span></div>
-      <fieldset><legend>Georreferencia UTM WGS84 Zona 16N</legend>
-        <div class="g3">
-          <label class="f">Coord. X (Este)<input id="t-x" type="number" inputmode="decimal" step="0.01"></label>
-          <label class="f">Coord. Y (Norte)<input id="t-y" type="number" inputmode="decimal" step="0.01"></label>
-          <label class="f">Altitud (msnm)<input id="t-z" type="number" inputmode="decimal" step="0.1"></label>
-        </div>
-        <div class="bar" style="margin-top:8px"><button type="button" class="btn" id="bGps">Tomar punto GPS del teléfono</button><span class="hint" id="gpsMsg" style="align-self:center">O digita la lectura del receptor GPS (precisión &lt; 5 m).</span></div>
-        <div id="xyNote" class="errline" hidden></div>
-      </fieldset>
-      <fieldset><legend>Marcación y evidencia</legend>
-        <div class="chks">
-          <label class="chk"><input type="checkbox" id="t-azul"> N° azul/celeste a 1.30 m hacia la vía</label>
-          <label class="chk"><input type="checkbox" id="t-base"> Punto testigo en la base</label>
-          <label class="chk"><input type="checkbox" id="t-sello"> Foto con sello legible (N°, UTM, fecha, hora)</label>
-        </div>
-        <label class="f" style="margin-top:10px">Foto N° / nombre de archivo<input id="t-foto" placeholder="IMG_0231"></label>
-      </fieldset>
-      <fieldset><legend>Variables ambientales</legend>
-        <div class="chks">
-          <label class="chk"><input type="checkbox" id="t-fauna"> Fauna silvestre / nido activo</label>
-          <label class="chk"><input type="checkbox" id="t-agua"> Cerca de río o quebrada</label>
-          <label class="chk"><input type="checkbox" id="t-recep"> Receptor sensible (escuela, clínica, caserío)</label>
-          <label class="chk"><input type="checkbox" id="t-bac"> Sitio apto para bacadilla</label>
-          <label class="chk"><input type="checkbox" id="t-riesgo"> Riesgo / interfiere con la obra</label>
-        </div>
-        <label class="f" style="margin-top:10px">Observaciones<textarea id="t-obs" placeholder="Interferencia con cuneta, alcantarilla, talud; especie de fauna; detalle del riesgo…"></textarea></label>
-      </fieldset>
-      <div id="tErr" class="errline" hidden></div>
-      <div class="bar">
-        <button class="btn pri" type="submit" id="bSave">Guardar y siguiente árbol</button>
-        <button class="btn" type="button" id="bCancel" hidden>Cancelar edición</button>
-        <button class="btn dan" type="button" id="bDel" hidden>Eliminar árbol</button>
-      </div>
-    </form>
+<details class="card" id="hdrBox"><summary><span>Encabezado de la hoja<span id="hdrSum"></span></span></summary>
+  <div class="g2">
+    <label>Proyecto vial<input data-h="proyecto"></label>
+    <label>Ruta / Tramo<input data-h="ruta"></label>
+    <label>Municipio(s)<input data-h="munis"></label>
+    <label>Departamento(s)<input data-h="deptos"></label>
+    <label>Estación inicial (Km)<input data-h="ini" placeholder="0+000"></label>
+    <label>Estación final (Km)<input data-h="fin" placeholder="0+500"></label>
+    <label>Fecha<input data-h="fecha" type="date"></label>
+    <label>Hoja N° / de<span style="display:flex;gap:6px"><input data-h="hoja" type="number" inputmode="numeric" min="1"><input data-h="de" type="number" inputmode="numeric" min="1" placeholder="de"></span></label>
+    <label>Técnico forestal<input data-h="tecnico"></label>
+    <label>N° COLPROFORH<input data-h="colpro"></label>
   </div>
-  <div class="card">
-    <h2>Árboles de esta hoja</h2><p class="sub" id="arbSub"></p>
-    <div id="arbList"></div>
-  </div>
-</section>
+</details>
 
-<!-- ENCABEZADO -->
-<section class="view" id="v-enc">
-  <div class="card">
-    <h2>Datos del inventario</h2><p class="sub">Se repiten en todas las hojas de este proyecto.</p>
-    <div class="grid">
-      <label class="f">Proyecto vial<input data-k="inv:proyecto"></label>
-      <label class="f">Ruta / Tramo<input data-k="inv:ruta"></label>
-      <label class="f">Municipio(s)<input data-k="inv:municipios"></label>
-      <label class="f">Departamento(s)<input data-k="inv:deptos"></label>
-      <label class="f">Técnico forestal<input data-k="inv:tecnico"></label>
-      <label class="f">N° COLPROFORH<input data-k="inv:colpro"></label>
-      <label class="f">Receptor GPS (marca/modelo)<input data-k="inv:gps" placeholder="Datum WGS84 · UTM 16N"></label>
-      <label class="f">Oficina regional ICF<input data-k="inv:icf"></label>
-      <label class="f">Ancho de vía a cada lado del eje (m)<input data-k="inv:ancho" type="number" inputmode="decimal" step="0.5"></label>
-    </div>
-    <fieldset><legend>Checklist habilitante antes de movilizar</legend>
-      <div class="chks">
-        <label class="chk"><input type="checkbox" data-c="inv:contrato"> Contrato / adjudicación vial</label>
-        <label class="chk"><input type="checkbox" data-c="inv:licencia"> Licencia ambiental vigente</label>
-        <label class="chk"><input type="checkbox" data-c="inv:nombr"> Nombramiento del técnico forestal</label>
-        <label class="chk"><input type="checkbox" data-c="inv:solv"> Solvencia COLPROFORH activa</label>
-        <label class="chk"><input type="checkbox" data-c="inv:topo"> Topografía replanteada (estaciones y estacado)</label>
-        <label class="chk"><input type="checkbox" data-c="inv:umas"> UMAs y vecinos notificados</label>
-      </div>
-    </fieldset>
-    <div class="bar"><button class="btn" id="bNewInv">+ Nuevo inventario</button><button class="btn dan" id="bDelInv">Eliminar este inventario</button></div>
+<form class="card" id="f" autocomplete="off">
+  <div class="top"><span class="badge" id="badge">1</span><div><h2 id="ftitle">Árbol N° 1</h2><span class="hint">N° azul a 1.30 m hacia la vía + punto en la base</span></div></div>
+  <div class="g3">
+    <label>N° árbol<input id="num" type="number" inputmode="numeric" min="1" required></label>
+    <label>Estación (Km)<input id="est" placeholder="0+070"></label>
+    <label>Lado (I/D)<div class="seg" id="lado"><button type="button" data-v="I">I</button><button type="button" data-v="D">D</button></div></label>
   </div>
-  <div class="card">
-    <h2 id="hojaTitle">Hoja de campo</h2><p class="sub">Una hoja por jornada o subtramo.</p>
-    <div class="grid">
-      <label class="f">Hoja N°<input data-k="hoja:n" type="number" inputmode="numeric" min="1"></label>
-      <label class="f">De (total de hojas)<input data-k="hoja:de" type="number" inputmode="numeric" min="1" placeholder="se completa al final"></label>
-      <label class="f">Fecha<input data-k="hoja:fecha" type="date"></label>
-      <label class="f">Estación inicial (Km)<input data-k="hoja:ini" placeholder="0+000"></label>
-      <label class="f">Estación final (Km)<input data-k="hoja:fin" placeholder="0+500"></label>
-      <label class="f">Municipio del subtramo<input data-k="hoja:muni"></label>
-      <label class="f">Auxiliar de medición / marcación<input data-k="hoja:aux1"></label>
-      <label class="f">Auxiliar de seguridad vial<input data-k="hoja:aux2"></label>
-    </div>
-    <fieldset><legend>Equipo y seguridad vial (SIECA)</legend>
-      <div class="chks">
-        <label class="chk"><input type="checkbox" data-c="hoja:epp"> Chaleco reflectivo, casco, botas y guantes</label>
-        <label class="chk"><input type="checkbox" data-c="hoja:conos"> Conos y señalización preventiva</label>
-        <label class="chk"><input type="checkbox" data-c="hoja:vehic"> Vehículo fuera de calzada, luces intermitentes</label>
-        <label class="chk"><input type="checkbox" data-c="hoja:bander"> Banderillero en curvas / poca visibilidad</label>
-        <label class="chk"><input type="checkbox" data-c="hoja:gpsok"> GPS en WGS84 UTM 16N, precisión &lt; 5 m</label>
-        <label class="chk"><input type="checkbox" data-c="hoja:cam"> Cámara con sello de coordenadas y minimapa</label>
-        <label class="chk"><input type="checkbox" data-c="hoja:vara"> Vara calibrada a 1.30 m, cinta diamétrica</label>
-        <label class="chk"><input type="checkbox" data-c="hoja:pint"> Pintura azul y blanca, estacas rojas</label>
-      </div>
-    </fieldset>
-    <div class="bar"><button class="btn dan" id="bDelHoja">Eliminar esta hoja</button></div>
+  <div class="g2">
+    <label>Nombre común<input id="com" list="sp" required></label>
+    <label>Nombre científico<input id="cie" style="font-style:italic"></label>
   </div>
-</section>
+  <div class="g2">
+    <label>DAP (cm) · ≥ 10<input id="dap" type="number" inputmode="numeric" step="1" required></label>
+    <label>Alt. H (m)<input id="h" type="number" inputmode="decimal" step="0.1"></label>
+  </div>
+  <div class="g3">
+    <label>Coord. X (Este)<input id="x" type="number" inputmode="decimal" step="0.01"></label>
+    <label>Coord. Y (Norte)<input id="y" type="number" inputmode="decimal" step="0.01"></label>
+    <label>Altitud (m)<input id="z" type="number" inputmode="decimal" step="1"></label>
+  </div>
+  <div class="hint" id="xyHint" style="margin-top:6px">Las coordenadas se llenan solas con el GPS del celular.</div>
 
-<!-- PUNTOS -->
-<section class="view" id="v-pts">
-  <div class="card">
-    <h2>Límites y puntos de la hoja</h2>
-    <p class="sub">Estacas rojas, árboles límite con anillo blanco (no se cortan), bacadillas y variables ambientales georreferenciadas.</p>
-    <form id="pf" autocomplete="off">
-      <div class="grid">
-        <label class="f">Tipo<select id="p-tipo">
-          <option>Árbol límite (anillo blanco)</option><option>Estaca roja (límite del derecho de vía)</option><option>Punto fijo (roca / poste)</option><option>Bacadilla temporal</option><option>Fauna / nido activo</option><option>Río o quebrada</option><option>Receptor sensible</option><option>Otro</option></select></label>
-        <label class="f">Estación (Km)<input id="p-est" placeholder="0+120"></label>
-        <label class="f">Lado<select id="p-lado"><option value="">—</option><option value="I">Izquierdo</option><option value="D">Derecho</option><option value="Eje">Eje</option></select></label>
-        <label class="f">Coord. X (Este)<input id="p-x" type="number" inputmode="decimal" step="0.01"></label>
-        <label class="f">Coord. Y (Norte)<input id="p-y" type="number" inputmode="decimal" step="0.01"></label>
-        <label class="f">Foto N°<input id="p-foto"></label>
-      </div>
-      <label class="f" style="margin-top:10px">Descripción<input id="p-desc" placeholder="Ej.: Guanacaste límite, cerco de alambre, acopio para 20 trozas"></label>
-      <div class="bar"><button class="btn pri" type="submit" id="pSave">Agregar punto</button><button class="btn" type="button" id="pGps">Tomar punto GPS</button><button class="btn" type="button" id="pCancel" hidden>Cancelar edición</button></div>
-    </form>
+  <div id="photoBox">
+    <canvas id="prev"></canvas>
+    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+    <div class="row" style="margin-top:6px"><button type="button" class="btn blue" id="bCam">Tomar foto del árbol</button></div>
+    <div class="hint" id="phHint">La foto sale con sello: N° de árbol, especie, UTM, altitud, fecha, hora y minimapa.</div>
   </div>
-  <div class="card"><h2>Puntos registrados</h2><div id="ptList"></div></div>
-</section>
 
-<!-- RESUMEN -->
-<section class="view" id="v-res">
-  <div class="kpis" id="kpis"></div>
-  <div class="card"><h2>Resumen por especie</h2><p class="sub">Todo el inventario. Dominancia = área basal de la especie ÷ área basal total × 100.</p><div class="scroll" id="spTable"></div></div>
-  <div class="card"><h2>Control de calidad</h2><p class="sub">Revisión de la Sección 6 antes de entregar al ICF. Toca un número para corregir el árbol.</p><ul class="qc" id="qcList"></ul></div>
-</section>
+  <label style="margin-top:12px">Foto / Observaciones (marca, fauna, riesgo)</label>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" id="azul">N° azul</label>
+    <label class="chip"><input type="checkbox" id="base">Punto base</label>
+    <label class="chip"><input type="checkbox" id="fauna">Fauna / nido</label>
+    <label class="chip"><input type="checkbox" id="agua">Río / quebrada</label>
+    <label class="chip"><input type="checkbox" id="recep">Receptor sensible</label>
+    <label class="chip"><input type="checkbox" id="riesgo">Riesgo</label>
+  </div>
+  <textarea id="obs" style="margin-top:8px" placeholder="Otra observación"></textarea>
+  <div class="msg err" id="err"></div>
+  <div class="row"><button class="btn pri" type="submit" id="bSave">Guardar árbol</button><button class="btn" type="button" id="bCancel" hidden>Cancelar</button><button class="btn dan" type="button" id="bDel" hidden>Eliminar</button></div>
+</form>
 
-<!-- EXPORTAR -->
-<section class="view" id="v-exp">
-  <div class="card">
-    <h2>Formato de hoja de campo</h2>
-    <p class="sub">El formato del Anexo con encabezado, tabla de árboles, firma y recordatorio de campo, listo para imprimir o guardar como PDF.</p>
-    <div class="bar"><button class="btn pri" id="eHoja">Hoja actual (HTML imprimible)</button><button class="btn" id="eHojas">Todas las hojas del inventario</button></div>
-  </div>
-  <div class="card">
-    <h2>Datos para gabinete</h2>
-    <p class="sub">CSV para Excel o SIG (UTM WGS84 16N), con área basal y volumen ya calculados.</p>
-    <div class="bar"><button class="btn" id="eCsv">Anexo 1: todos los árboles (CSV)</button><button class="btn" id="eSp">Resumen por especie (CSV)</button><button class="btn" id="ePts">Límites y puntos (CSV)</button><button class="btn" id="eCopy">Copiar tabla para pegar en Excel</button></div>
-  </div>
-  <div class="card">
-    <h2>Respaldo</h2>
-    <p class="sub" id="bkSub">Guarda un respaldo al terminar cada jornada.</p>
-    <div class="bar"><button class="btn" id="eJson">Descargar respaldo (JSON)</button><label class="btn" style="display:inline-flex;align-items:center">Importar respaldo<input type="file" id="iJson" accept=".json,application/json" hidden></label></div>
+<section class="card">
+  <h2 style="font-size:19px">Formato de esta hoja</h2><div class="hint" id="cnt"></div>
+  <div class="scroll" id="tbl" style="margin-top:8px"></div>
+  <div class="row">
+    <button class="btn pri" id="bFmt">Ver formato / PDF</button>
+    <button class="btn" id="bCsv">Excel (CSV)</button>
+    <button class="btn" id="bNew">Terminar hoja</button>
   </div>
 </section>
 </main>
-<div class="remind"><i><span class="dot" style="background:#e0453a"></span>Límite = estaca roja</i><i><span class="dot" style="background:#fff"></span>Anillo blanco = NO cortar</i><i><span class="dot" style="background:#1592d1"></span>Corta = N° azul a 1.30 m + punto base</i><i>DAP ≥ 10 cm, desde el lado superior en taludes</i></div>
-<div id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Deshacer</button></div>
-<div id="modal"><div class="box"><p id="mMsg"></p><div class="bar" style="justify-content:flex-end"><button class="btn" id="mNo">Cancelar</button><button class="btn dan" id="mYes">Eliminar</button></div></div></div>
+
+<div id="fmt"></div>
+<div id="toast"></div>
+<datalist id="sp"></datalist>
 
 <script>
 {
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const num=v=>v===''||v==null||isNaN(+v)?null:+v;
-const f4=v=>v==null?'':v.toFixed(4), f2=v=>v==null?'':v.toFixed(2);
+const nv=v=>v===''||v==null||isNaN(+v)?null:+v;
+const SP={'Guanacaste':'Enterolobium cyclocarpum','Madreado':'Gliricidia sepium','Cortez':'Tabebuia chrysantha','Guásimo':'Guazuma ulmifolia','Caulote':'Guazuma ulmifolia','Ceiba':'Ceiba pentandra','Caoba':'Swietenia macrophylla','Cedro':'Cedrela odorata','Ciruelo':'Spondias sp.','Jobo':'Spondias sp.','Acacia':'Cassia siamea','Acacia roja':'Delonix regia','Amate':'Ficus sp.'};
+$('#sp').innerHTML=Object.keys(SP).map(k=>`<option value="${k}">`).join('');
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)};
 
-const SP=[['Guanacaste','Enterolobium cyclocarpum','pat'],['Madreado','Gliricidia sepium'],['Cortez','Tabebuia chrysantha'],['Guásimo / Caulote','Guazuma ulmifolia'],['Ceiba','Ceiba pentandra','pat'],['Caoba','Swietenia macrophylla','pre'],['Cedro','Cedrela odorata','pre'],['Ciruelo / Jobo','Spondias sp.'],['Acacia','Cassia siamea'],['Acacia roja','Delonix regia'],['Amate','Ficus sp.','pat']];
-const NOTE={'Guanacaste':'Revisa nidos y gambas en la base.','Madreado':'Verifica si bifurca debajo de 1.30 m antes de medir.','Ceiba':'Gambas: mide el DAP 30 cm arriba. Evalúa conservarla.','Caoba':'Maderable precioso: documenta volumen exacto y destino de trozas.','Cedro':'Maderable precioso: verifica necesidad real de corta y destino legal.','Guásimo / Caulote':'Fustes irregulares: mide con cuidado la altura comercial.','Amate':'Árbol de gran porte: evalúa su posible preservación.','Acacia':'Cerca de caseríos/escuelas: coordina avisos con vecinos.','Acacia roja':'Cerca de caseríos/escuelas: coordina avisos con vecinos.'};
-$('body').insertAdjacentHTML('beforeend','<datalist id="dlSp">'+SP.map(s=>`<option value="${esc(s[0])}">`).join('')+'</datalist><datalist id="dlCie">'+SP.map(s=>`<option value="${esc(s[1])}">`).join('')+'</datalist>');
-
-/* ---------- estado ---------- */
-const KEY='invForestalVial.v1';
-let S={docs:{},del:{},cur:{}};
+/* ---- datos ---- */
+const KEY='hojaCampoForestal.v1';
+let S={hdr:{fecha:today(),hoja:1},rows:[],arch:[]};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const invs=()=>Object.values(S.docs).filter(d=>d.kind==='inv').sort((a,b)=>a.createdAt-b.createdAt);
-const hojas=id=>Object.values(S.docs).filter(d=>d.kind==='hoja'&&d.inv===id).sort((a,b)=>(+a.n||0)-(+b.n||0)||a.createdAt-b.createdAt);
-const INV=()=>S.docs[S.cur.inv], HOJA=()=>S.docs[S.cur.hoja];
-const allTrees=id=>hojas(id).flatMap(h=>h.trees.map(t=>({...t,_h:h})));
-function newInv(){const d={id:'inv-'+uid(),kind:'inv',proyecto:'',ruta:'',municipios:'',deptos:'',tecnico:'',colpro:'',gps:'',icf:'',ancho:15,chk:{},createdAt:Date.now()};touch(d);S.cur.inv=d.id;newHoja();return d}
-function newHoja(){const inv=INV();const hs=hojas(inv.id);const last=hs[hs.length-1];const d={id:'hoja-'+uid(),kind:'hoja',inv:inv.id,n:hs.length+1,de:'',fecha:today(),ini:last?last.fin:'',fin:'',muni:last?last.muni:'',aux1:last?last.aux1:'',aux2:last?last.aux2:'',chk:{},trees:[],pts:[],createdAt:Date.now()};touch(d);S.cur.hoja=d.id;return d}
-function touch(d){d.updatedAt=Date.now();S.docs[d.id]=d;persist();queue(d.id)}
-function ensure(){if(!INV())S.cur.inv=invs()[0]?.id;if(!INV())newInv();const hs=hojas(S.cur.inv);if(!HOJA()||HOJA().inv!==S.cur.inv)S.cur.hoja=hs[hs.length-1]?.id;if(!HOJA())newHoja();persist()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar en el teléfono')}};
+const allRows=()=>[...S.arch.flatMap(a=>a.rows),...S.rows];
+const nextNum=()=>Math.max(0,...allRows().map(r=>+r.num||0))+1;
 
-/* ---------- sincronización en la nube (si la vista lo permite) ---------- */
-let COL=null,Q=new Set(),flushing=false,ft=null;
-function setSync(t,c){const e=$('#sync');e.textContent=t;e.className='pill '+(c||'')}
-function queue(id){Q.add(id);if(COL){clearTimeout(ft);ft=setTimeout(flush,1200)}}
-async function flush(){if(!COL||flushing)return;flushing=true;setSync('Sincronizando…');try{while(Q.size){const id=Q.values().next().value;Q.delete(id);const d=S.docs[id];try{if(S.del[id]||!d)await COL.doc(id).delete();else await COL.doc(id).set(JSON.parse(JSON.stringify(d)))}catch(e){if(e&&e.code==='unavailable'){Q.add(id);setSync('Sin conexión · guardado en el teléfono','warn');flushing=false;setTimeout(flush,8000);return}if(e&&e.code==='quota_exceeded'){setSync('Nube llena · guardado local','warn')}}}setSync('Sincronizado en la nube','ok')}finally{flushing=false}}
-(async()=>{try{if(!window.claude||!claude.use)return;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const col=db.collection('data/users/'+id);let first=true;const tm=setTimeout(()=>setSync('Sin conexión · guardado en el teléfono','warn'),10000);
-col.onSnapshot(snap=>{let changed=false;const seen=new Set();for(const d of snap.docs){seen.add(d.id);if(S.del[d.id])continue;const r=d.data();const l=S.docs[d.id];if(!l||(r.updatedAt||0)>(l.updatedAt||0)){S.docs[d.id]=JSON.parse(JSON.stringify(r));changed=true}else if((l.updatedAt||0)>(r.updatedAt||0))Q.add(d.id)}
-if(!snap.metadata.fromCache){clearTimeout(tm);if(first){first=false;for(const k in S.docs)if(!seen.has(k))Q.add(k);for(const k in S.del)Q.add(k);COL=col;flush()}}
-if(changed){persist();ensure();renderAll()}},e=>{clearTimeout(tm);setSync('Guardado en este dispositivo')})}catch(e){}})();
+/* fotos en IndexedDB */
+const DB=new Promise(res=>{try{const q=indexedDB.open('hojaCampoFotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
+const idb=async(mode,fn)=>{const db=await DB;if(!db)return null;return new Promise(r=>{const tx=db.transaction('f',mode);const q=fn(tx.objectStore('f'));tx.oncomplete=()=>r(q&&q.result);tx.onerror=()=>r(null)})};
+const putPhoto=(id,b)=>idb('readwrite',s=>s.put(b,id)), getPhoto=id=>idb('readonly',s=>s.get(id)), delPhoto=id=>idb('readwrite',s=>s.delete(id));
 
-/* ---------- utilidades técnicas ---------- */
-function parseEst(s){s=String(s||'').trim().replace(/\s/g,'');if(!s)return null;let m;if(/^\d+\+\d{1,3}(\.\d+)?$/.test(s)){const[k,r]=s.split('+');m=+k*1000+ +r}else if(/^\d+[.,]\d+$/.test(s))m=Math.round(parseFloat(s.replace(',','.'))*1000);else if(/^\d+$/.test(s))m=+s;else return NaN;return m}
+/* ---- estaciones ---- */
+function parseEst(s){s=String(s||'').trim().replace(/\s/g,'');if(!s)return null;if(/^\d+\+\d{1,3}(\.\d+)?$/.test(s)){const[k,r]=s.split('+');return +k*1000+ +r}if(/^\d+[.,]\d+$/.test(s))return Math.round(parseFloat(s.replace(',','.'))*1000);if(/^\d+$/.test(s))return +s;return NaN}
 const fmtEst=m=>m==null||isNaN(m)?'':`${Math.floor(m/1000)}+${String(Math.round(m%1000)).padStart(3,'0')}`;
-const G=d=>d?d*d*0.00007854:null, V=(d,h)=>d&&h?d*d*0.00007854*h*0.5:null;
-const inX=x=>x>=150000&&x<=950000, inY=y=>y>=1400000&&y<=1850000;
-function xyCheck(x,y){if(x==null&&y==null)return'';if(x==null||y==null)return'Falta una de las coordenadas.';if(inX(y)&&inY(x))return'Parece que X y Y están intercambiadas (X = Este ~6 dígitos, Y = Norte ~7 dígitos).';if(!inX(x)||!inY(y))return'Coordenada fuera del rango de Honduras en UTM 16N. Revisa la lectura.';return''}
+
+/* ---- GPS → UTM 16N ---- */
 function toUTM(lat,lon){const a=6378137,f=1/298.257223563,k0=0.9996,e2=f*(2-f),ep=e2/(1-e2),l0=-87*Math.PI/180,p=lat*Math.PI/180,l=lon*Math.PI/180,sp=Math.sin(p),cp=Math.cos(p),N=a/Math.sqrt(1-e2*sp*sp),T=Math.tan(p)**2,C=ep*cp*cp,A=cp*(l-l0);
 const M=a*((1-e2/4-3*e2*e2/64-5*e2**3/256)*p-(3*e2/8+3*e2*e2/32+45*e2**3/1024)*Math.sin(2*p)+(15*e2*e2/256+45*e2**3/1024)*Math.sin(4*p)-(35*e2**3/3072)*Math.sin(6*p));
 return{x:k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep)*A**5/120)+500000,y:k0*(M+N*Math.tan(p)*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep)*A**6/720))}}
-function gps(cb,msgEl){if(!navigator.geolocation){toast('GPS no disponible aquí: digita la lectura del receptor.');return}if(msgEl)msgEl.textContent='Buscando señal…';
-navigator.geolocation.getCurrentPosition(p=>{const u=toUTM(p.coords.latitude,p.coords.longitude);const acc=p.coords.accuracy;cb(u,p.coords.altitude);const t=`Precisión ±${acc.toFixed(1)} m`+(acc>5?' · mayor a 5 m: espera o repite':' · OK');if(msgEl)msgEl.textContent=t;toast(t)},e=>{const t='Esta vista no tiene acceso al GPS. Digita la lectura del receptor.';if(msgEl)msgEl.textContent=t;toast(t)},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
+let fix=null,xyLocked=false;
+function onFix(p){const c=p.coords,u=toUTM(c.latitude,c.longitude);fix={lat:c.latitude,lon:c.longitude,x:u.x,y:u.y,z:c.altitude,acc:c.accuracy,t:Date.now()};
+const g=$('#gps');g.textContent=`GPS ±${c.accuracy.toFixed(0)} m`;g.className=c.accuracy<=5?'ok':'';
+if(!xyLocked)fillXY(fix)}
+function fillXY(f){$('#x').value=f.x.toFixed(2);$('#y').value=f.y.toFixed(2);if(f.z!=null)$('#z').value=Math.round(f.z);$('#xyHint').textContent=`Punto GPS ±${f.acc.toFixed(1)} m`+(f.acc>5?' · precisión mayor a 5 m: espera unos segundos':' · precisión OK')}
+if(navigator.geolocation)navigator.geolocation.watchPosition(onFix,e=>{const g=$('#gps');g.className='bad';g.textContent=e.code===1?'GPS sin permiso':'GPS sin señal';$('#xyHint').textContent=e.code===1?'Activa el permiso de ubicación para esta app, o escribe las coordenadas.':'Sin señal GPS: espera o escribe las coordenadas.'},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
+else $('#gps').textContent='Sin GPS';
+['#x','#y','#z'].forEach(s=>$(s).addEventListener('input',()=>xyLocked=true));
 
-/* ---------- UI general ---------- */
-let tt;function toast(m,undo){$('#toastMsg').textContent=m;const b=$('#toastBtn');b.hidden=!undo;b.onclick=()=>{undo();$('#toast').style.display='none'};$('#toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>$('#toast').style.display='none',undo?7000:3500)}
-function ask(msg,yes){$('#mMsg').textContent=msg;$('#modal').style.display='flex';$('#mYes').onclick=()=>{$('#modal').style.display='none';yes()};$('#mNo').onclick=()=>$('#modal').style.display='none'}
-function show(v){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if(v==='res')renderRes();window.scrollTo(0,0)}
-$$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-function seg(id,val){$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.val===val))}
-const segVal=id=>$('#'+id+' button[aria-pressed=true]')?.dataset.val||'';
-['t-lado','t-acc'].forEach(id=>$$('#'+id+' button').forEach(b=>b.onclick=()=>seg(id,b.dataset.val)));
+/* ---- encabezado ---- */
+function hdrSum(){const h=S.hdr;$('#hdrSum').textContent=[h.ruta||h.proyecto||'Toca para llenar',`Hoja ${h.hoja||1}`,h.fecha].filter(Boolean).join(' · ')}
+document.querySelectorAll('[data-h]').forEach(el=>{el.value=S.hdr[el.dataset.h]??'';el.addEventListener('input',()=>{S.hdr[el.dataset.h]=el.value;save();hdrSum()})});
+hdrSum();if(!S.hdr.proyecto)$('#hdrBox').open=true;
 
-function renderCtx(){const iv=INV();$('#selInv').innerHTML=invs().map(d=>`<option value="${esc(d.id)}"${d.id===iv.id?' selected':''}>${esc(d.ruta||d.proyecto||'Inventario sin nombre')}</option>`).join('');
-$('#selHoja').innerHTML=hojas(iv.id).map(h=>`<option value="${esc(h.id)}"${h.id===S.cur.hoja?' selected':''}>Hoja ${esc(h.n)} · ${esc(h.fecha)} · ${h.trees.length} árb.</option>`).join('')}
-$('#selInv').onchange=e=>{S.cur.inv=e.target.value;S.cur.hoja=null;ensure();renderAll()};
-$('#selHoja').onchange=e=>{S.cur.hoja=e.target.value;persist();renderAll()};
-$('#bNewHoja').onclick=()=>{newHoja();renderAll();show('enc');toast('Hoja nueva creada: revisa fecha y estaciones.')};
-$('#bNewInv').onclick=()=>{newInv();renderAll();toast('Inventario nuevo creado.')};
-function delDoc(id){S.del[id]=1;delete S.docs[id];queue(id);persist()}
-$('#bDelInv').onclick=()=>{const iv=INV(),hs=hojas(iv.id);ask(`¿Eliminar el inventario "${iv.ruta||iv.proyecto||'sin nombre'}" con ${hs.length} hoja(s) y ${allTrees(iv.id).length} árbol(es)? No se puede deshacer.`,()=>{hs.forEach(h=>delDoc(h.id));delDoc(iv.id);S.cur={};ensure();renderAll()})};
-$('#bDelHoja').onclick=()=>{const h=HOJA();ask(`¿Eliminar la hoja ${h.n} con ${h.trees.length} árbol(es) y ${h.pts.length} punto(s)?`,()=>{const copy=JSON.parse(JSON.stringify(h));delDoc(h.id);S.cur.hoja=null;ensure();renderAll();toast('Hoja eliminada.',()=>{delete S.del[copy.id];touch(copy);S.cur.hoja=copy.id;renderAll()})})};
+/* ---- formulario ---- */
+let lado='',editing=null,shot=null;
+const setLado=v=>{lado=v;document.querySelectorAll('#lado button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
+document.querySelectorAll('#lado button').forEach(b=>b.onclick=()=>{setLado(b.dataset.v);redraw()});
+const setNum=n=>{$('#num').value=n;$('#badge').textContent=n;$('#ftitle').textContent=(editing?'Editando árbol N° ':'Árbol N° ')+n};
+$('#num').oninput=()=>{$('#badge').textContent=$('#num').value;$('#ftitle').textContent=(editing?'Editando árbol N° ':'Árbol N° ')+$('#num').value;redraw()};
+$('#com').addEventListener('input',()=>{const k=Object.keys(SP).find(k=>k.toLowerCase()===$('#com').value.trim().toLowerCase());if(k&&!$('#cie').value)$('#cie').value=SP[k];redraw()});
+$('#est').addEventListener('change',()=>{const m=parseEst($('#est').value);if(m!=null&&!isNaN(m))$('#est').value=fmtEst(m)});
+$('#dap').addEventListener('input',()=>{const d=nv($('#dap').value);$('#dap').classList.toggle('bad',d!=null&&d<10)});
+let rt;['#est','#cie','#dap','#h','#x','#y','#z'].forEach(s=>$(s).addEventListener('input',()=>{clearTimeout(rt);rt=setTimeout(redraw,300)}));
 
-/* encabezado */
-function renderEnc(){const iv=INV(),h=HOJA();$$('[data-k]').forEach(el=>{const[w,k]=el.dataset.k.split(':');const d=w==='inv'?iv:h;el.value=d[k]??''});$$('[data-c]').forEach(el=>{const[w,k]=el.dataset.c.split(':');el.checked=!!(w==='inv'?iv:h).chk[k]});$('#hojaTitle').textContent='Hoja de campo N° '+h.n}
-let et;$$('[data-k]').forEach(el=>el.addEventListener('input',()=>{const[w,k]=el.dataset.k.split(':');const d=w==='inv'?INV():HOJA();d[k]=el.type==='number'?(el.value===''?'':+el.value):el.value;d.updatedAt=Date.now();persist();clearTimeout(et);et=setTimeout(()=>{touch(d);renderCtx()},600)}));
-$$('[data-c]').forEach(el=>el.addEventListener('change',()=>{const[w,k]=el.dataset.c.split(':');const d=w==='inv'?INV():HOJA();d.chk[k]=el.checked;touch(d)}));
+/* ---- foto con sello ---- */
+$('#bCam').onclick=()=>$('#cam').click();
+$('#cam').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+if(!xyLocked&&fix)fillXY(fix);xyLocked=true;
+const lat=fix?fix.lat:null,lon=fix?fix.lon:null;
+shot={bmp,t:new Date(),acc:fix?fix.acc:null,mini:null};$('#phHint').textContent='Cargando minimapa…';
+await redraw();shot.mini=lat!=null?await miniMap(lat,lon):null;if(!shot.mini)shot.mini=offMap();await redraw();
+$('#phHint').textContent=fix?'Foto lista. El sello se actualiza si corriges los datos.':'Sin GPS al tomar la foto: escribe X/Y y el sello se actualiza.';$('#bCam').textContent='Repetir foto'}
+catch(err){toast('No se pudo leer la foto')}};
 
-/* ---------- formulario de árbol ---------- */
-let editing=null;
-const nextNum=()=>Math.max(0,...allTrees(S.cur.inv).map(t=>+t.num||0))+1;
-function setNum(n){$('#t-num').value=n;$('#svgNum').textContent=n;$('#formTitle').textContent=(editing?'Editando árbol N° ':'Árbol N° ')+n}
-$('#t-num').oninput=e=>{$('#svgNum').textContent=e.target.value;$('#formTitle').textContent=(editing?'Editando árbol N° ':'Árbol N° ')+e.target.value};
-function calc(){const d=num($('#t-dap').value),h=num($('#t-h').value);$('#cG').textContent=d?f4(G(d)):'—';$('#cV').textContent=d&&h?f4(V(d,h)):'—';$('#t-dap').classList.toggle('bad',d!=null&&d<10)}
-['#t-dap','#t-h'].forEach(s=>$(s).addEventListener('input',calc));
-$('#t-est').addEventListener('input',()=>{const m=parseEst($('#t-est').value);$('#estHint').textContent=m==null?'':isNaN(m)?'Formato: 0+070':'= Km '+fmtEst(m)});
-function spNote(){const c=$('#t-com').value.trim();const s=SP.find(x=>x[0].toLowerCase()===c.toLowerCase());if(s&&!$('#t-cie').value)$('#t-cie').value=s[1];const n=NOTE[s?.[0]];const e=$('#spNote');e.hidden=!n;e.textContent=n||''}
-$('#t-com').addEventListener('change',spNote);$('#t-com').addEventListener('input',spNote);
-function xyNote(){const m=xyCheck(num($('#t-x').value),num($('#t-y').value));$('#xyNote').hidden=!m;$('#xyNote').textContent=m}
-['#t-x','#t-y'].forEach(s=>$(s).addEventListener('input',xyNote));
-$('#bGps').onclick=()=>gps((u,z)=>{$('#t-x').value=u.x.toFixed(2);$('#t-y').value=u.y.toFixed(2);if(z!=null)$('#t-z').value=z.toFixed(1);xyNote()},$('#gpsMsg'));
-const CK=['azul','base','sello','fauna','agua','recep','bac','riesgo'];
-function fillForm(t,keepCtx){if(!keepCtx){$('#t-est').value=t.estTxt||'';seg('t-lado',t.lado||'');seg('t-acc',t.acc||'Extraer');$('#t-med').value=t.med||'Terreno plano';$('#t-dist').value=t.dist??''}
-['com','cie','dap','h','x','y','z','foto','obs'].forEach(k=>$('#t-'+k).value=t[k]??'');CK.forEach(k=>$('#t-'+k).checked=!!t[k]);setNum(t.num||nextNum());calc();spNote();xyNote();$('#t-est').dispatchEvent(new Event('input'));$('#tErr').hidden=true}
-function readForm(){const t={num:num($('#t-num').value),estTxt:$('#t-est').value.trim(),est:parseEst($('#t-est').value),lado:segVal('t-lado'),acc:segVal('t-acc'),med:$('#t-med').value,dist:num($('#t-dist').value),com:$('#t-com').value.trim(),cie:$('#t-cie').value.trim(),dap:num($('#t-dap').value),h:num($('#t-h').value),x:num($('#t-x').value),y:num($('#t-y').value),z:num($('#t-z').value),foto:$('#t-foto').value.trim(),obs:$('#t-obs').value.trim()};CK.forEach(k=>t[k]=$('#t-'+k).checked);if(t.est!=null&&!isNaN(t.est))t.estTxt=fmtEst(t.est);if(t.dap!=null)t.dap=Math.round(t.dap);return t}
-function resetForm(){editing=null;$('#bCancel').hidden=$('#bDel').hidden=true;$('#bSave').textContent='Guardar y siguiente árbol';fillForm({},true);setNum(nextNum())}
-$('#tf').onsubmit=e=>{e.preventDefault();const t=readForm(),errs=[];
-if(!t.num||t.num<1)errs.push('Falta el N° de árbol.');
-const dup=allTrees(S.cur.inv).find(o=>+o.num===t.num&&o.id!==editing);if(dup)errs.push(`El N° ${t.num} ya existe (hoja ${dup._h.n}). No se reservan ni repiten números: usa ${nextNum()}.`);
-if(!t.com)errs.push('Falta el nombre común.');
-if(t.dap==null)errs.push('Falta el DAP.');else if(t.dap<10)errs.push('DAP menor a 10 cm: el individuo no entra al censo.');
-if(isNaN(t.est))errs.push('Estación con formato inválido (usa 0+070).');
-if(errs.length){$('#tErr').hidden=false;$('#tErr').innerHTML=errs.map(esc).join('<br>');return}
-const h=HOJA();if(editing){const i=h.trees.findIndex(o=>o.id===editing);h.trees[i]={...h.trees[i],...t}}else{t.id=uid();t.t=Date.now();h.trees.push(t)}
-h.trees.sort((a,b)=>a.num-b.num);touch(h);const was=editing;resetForm();renderList();renderCtx();toast(was?`Árbol ${t.num} actualizado.`:`Árbol ${t.num} guardado. Sigue con el ${nextNum()}.`);if(!was)$('#t-com').focus()};
-$('#bCancel').onclick=resetForm;
-$('#bDel').onclick=()=>{const h=HOJA(),i=h.trees.findIndex(o=>o.id===editing),t=h.trees[i];ask(`¿Eliminar el árbol N° ${t.num} (${t.com})? Recuerda que quedaría un salto en la numeración.`,()=>{h.trees.splice(i,1);touch(h);resetForm();renderList();renderCtx();toast(`Árbol ${t.num} eliminado.`,()=>{h.trees.push(t);h.trees.sort((a,b)=>a.num-b.num);touch(h);renderList();renderCtx()})})};
-function editTree(id){const h=hojas(S.cur.inv).find(h=>h.trees.some(t=>t.id===id));if(!h)return;S.cur.hoja=h.id;persist();renderAll();show('arb');const t=h.trees.find(t=>t.id===id);editing=id;fillForm(t);$('#bCancel').hidden=$('#bDel').hidden=false;$('#bSave').textContent='Guardar cambios';$('#formTitle').scrollIntoView({block:'start'})}
+const TILE=new Map();
+async function tile(z,x,y){const k=`${z}/${x}/${y}`;if(TILE.has(k))return TILE.get(k);
+const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),5000);
+try{const r=await fetch(`https://tile.openstreetmap.org/${k}.png`,{signal:ctl.signal,mode:'cors'});if(!r.ok)throw 0;const b=await createImageBitmap(await r.blob());TILE.set(k,b);return b}catch(e){return null}finally{clearTimeout(to)}}
+async function miniMap(lat,lon){const z=16,n=2**z,S2=256;const px=(lon+180)/360*n*256,py=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n*256;
+const c=document.createElement('canvas');c.width=c.height=S2;const g=c.getContext('2d');const x0=px-S2/2,y0=py-S2/2;let any=false;
+for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+S2-1)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+S2-1)/256);ty++){const b=await tile(z,tx,ty);if(b){g.drawImage(b,tx*256-x0,ty*256-y0);any=true}}
+if(!any)return null;pin(g,S2);g.fillStyle='rgba(255,255,255,.8)';g.fillRect(0,S2-16,S2,16);g.fillStyle='#000';g.font='11px sans-serif';g.fillText('© OpenStreetMap',4,S2-4);return c}
+function offMap(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#d9e8dc';g.fillRect(0,0,256,256);g.strokeStyle='#9fbfa6';g.lineWidth=1;for(let i=32;i<256;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.moveTo(0,i);g.lineTo(256,i);g.stroke()}
+g.fillStyle='#17402f';g.font='bold 22px sans-serif';g.textAlign='center';g.fillText('N',228,30);g.beginPath();g.moveTo(228,36);g.lineTo(220,52);g.lineTo(236,52);g.fill();g.font='13px sans-serif';g.fillText('Mapa sin señal',128,240);pin(g,256);return c}
+function pin(g,s){g.fillStyle='#e0453a';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(s/2,s/2,9,0,7);g.fill();g.stroke()}
 
-function issues(t,h,iv){const w=[];if(t.dap!=null&&t.dap<10)w.push(['err','DAP < 10']);if(!t.h)w.push(['warn','sin H']);if(!t.cie)w.push(['warn','sin nombre científico']);if(t.est==null)w.push(['warn','sin estación']);if(!t.lado)w.push(['warn','sin lado']);
-const xy=xyCheck(t.x,t.y);if(t.x==null&&t.y==null)w.push(['err','sin coordenadas']);else if(xy)w.push(['err',/intercambiadas/.test(xy)?'X/Y intercambiadas':'coordenada fuera de rango']);
-if(!t.azul)w.push(['warn','sin N° azul']);if(!t.base)w.push(['err','sin punto testigo']);if(!t.foto)w.push(['warn','sin foto']);else if(!t.sello)w.push(['warn','foto sin sello verificado']);
-const an=+iv.ancho||15;if(t.dist!=null&&t.dist>an)w.push(['warn',`a ${t.dist} m del eje (> ${an} m)`]);
-const a=parseEst(h.ini),b=parseEst(h.fin);if(t.est!=null&&a!=null&&b!=null&&!isNaN(a)&&!isNaN(b)&&(t.est<Math.min(a,b)||t.est>Math.max(a,b)))w.push(['warn','estación fuera del rango de la hoja']);return w}
-const obsText=t=>[t.azul&&t.base?'Azul+Base':t.azul?'Azul (sin base)':t.base?'Base (sin N° azul)':'',t.foto?('Foto '+t.foto+(t.sello?' OK':'')):'',t.acc==='Podar'?'PODA':'',t.med&&t.med!=='Terreno plano'?t.med:'',t.dist!=null?`${t.dist} m del eje`:'',t.fauna?'Fauna/nido':'',t.agua?'Río/quebrada':'',t.recep?'Receptor sensible':'',t.bac?'Apto bacadilla':'',t.riesgo?'Riesgo/interfiere obra':'',t.obs].filter(Boolean).join('; ');
+const two=n=>String(n).padStart(2,'0');
+const fmtDT=d=>`${two(d.getDate())}/${two(d.getMonth()+1)}/${d.getFullYear()} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`;
+const sep=n=>n==null||n===''?'—':Math.round(+n).toLocaleString('en-US');
+async function redraw(){if(!shot)return;const cv=$('#prev'),b=shot.bmp;const k=Math.min(1,1920/Math.max(b.width,b.height));const W=Math.round(b.width*k),H=Math.round(b.height*k);cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(b,0,0,W,H);
+const h=S.hdr,fs=Math.max(14,Math.round(Math.min(W,H)/34)),lh=fs*1.3,pad=Math.round(fs*.6);
+const num=$('#num').value,com=$('#com').value.trim(),cie=$('#cie').value.trim(),dap=$('#dap').value,hh=$('#h').value;
+const src=[[`${h.proyecto||'Proyecto —'}${h.ruta?' · '+h.ruta:''}`,'bold'],
+[`Árbol N° ${num||'—'} · Est. ${$('#est').value||'—'}${lado?' · Lado '+lado:''}`,'bold'],
+[`${com||'—'}${cie?' ('+cie+')':''}${dap?' · DAP\u00a0'+dap+'\u00a0cm':''}${hh?' · H\u00a0'+hh+'\u00a0m':''}`,''],
+[`UTM WGS84 16N · E\u00a0${sep(nv($('#x').value))} · N\u00a0${sep(nv($('#y').value))}${shot.acc!=null?' · ±'+shot.acc.toFixed(0)+'\u00a0m':''}`,'bold'],
+[`Altitud ${$('#z').value?sep($('#z').value)+' msnm':'—'} · ${[h.munis,h.deptos].filter(Boolean).join(' / ')||'Municipio / Depto —'}`,''],
+[`${fmtDT(shot.t)} · ${h.tecnico||'Técnico —'}${h.colpro?' · COLPROFORH '+h.colpro:''}`,'']];
+const ms0=Math.round(Math.min(W,H)*.3),tx0=ms0+pad,maxW=W-tx0-pad,L=[];
+for(const[t,w]of src){g.font=`${w} ${fs}px system-ui,sans-serif`;let line='';for(const word of t.split(' ')){const tryL=line?line+' '+word:word;if(g.measureText(tryL).width>maxW&&line){L.push([line,w]);line=word}else line=tryL}L.push([line,w])}
+const bandH=Math.max(ms0+pad,Math.round(L.length*lh+pad*2)),ms=ms0;
+g.fillStyle='rgba(0,0,0,.62)';g.fillRect(0,H-bandH,W,bandH);
+if(shot.mini)g.drawImage(shot.mini,pad/2,H-bandH+(bandH-ms)/2,ms,ms);
+g.textBaseline='top';L.forEach((l,i)=>{g.font=`${l[1]} ${fs}px system-ui,sans-serif`;g.fillStyle='#fff';g.fillText(l[0],tx0,H-bandH+pad+i*lh)});
+if(num){const bf=Math.round(fs*1.5);g.font=`800 ${bf}px system-ui,sans-serif`;const tw=g.measureText(num).width+bf;g.fillStyle='#1592d1';g.fillRect(pad,pad,tw,bf*1.5);g.fillStyle='#fff';g.fillText(num,pad+bf/2,pad+bf*.25)}
+cv.style.display='block'}
 
-function renderList(){const h=HOJA(),iv=INV();const tv=h.trees.reduce((s,t)=>s+(V(t.dap,t.h)||0),0);
-$('#arbSub').textContent=`${h.trees.length} árbol(es) · ${tv.toFixed(3)} m³ · Hoja ${h.n}, ${h.fecha}${h.ini||h.fin?` · Km ${h.ini||'?'} a ${h.fin||'?'}`:''}`;
-if(!h.trees.length){$('#arbList').innerHTML='<p class="empty">Aún no hay árboles en esta hoja. El primero que guardes aparecerá aquí.</p>';return}
-$('#arbList').innerHTML='<div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Estación</th><th>Lado</th><th>Especie</th><th class="n">DAP</th><th class="n">H</th><th class="n">V m³</th><th class="n">X</th><th class="n">Y</th><th>Revisión</th></tr></thead><tbody>'+h.trees.map(t=>{const w=issues(t,h,iv);return`<tr class="click" data-id="${esc(t.id)}"><td><span class="num">${esc(t.num)}</span></td><td class="n">${esc(t.estTxt)}</td><td>${esc(t.lado)}${t.acc==='Podar'?' · poda':''}</td><td>${esc(t.com)}<br><i class="hint">${esc(t.cie)}</i></td><td class="n">${esc(t.dap)}</td><td class="n">${esc(t.h??'')}</td><td class="n">${f4(V(t.dap,t.h))}</td><td class="n">${esc(t.x??'')}</td><td class="n">${esc(t.y??'')}</td><td>${w.length?w.map(x=>`<span class="tag ${x[0]==='err'?'err':''}">${esc(x[1])}</span>`).join(''):'<span class="tag ok">completo</span>'}</td></tr>`}).join('')+'</tbody></table></div>';
-$$('#arbList tr.click').forEach(r=>r.onclick=()=>editTree(r.dataset.id))}
+/* ---- guardar ---- */
+const fileName=r=>`Arbol_${String(r.num).padStart(3,'0')}_${(r.est||'').replace('+','-')}_${(r.com||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_')}.jpg`;
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('#f').onsubmit=async e=>{e.preventDefault();
+const r={num:nv($('#num').value),est:fmtEst(parseEst($('#est').value))||$('#est').value.trim(),lado,com:$('#com').value.trim(),cie:$('#cie').value.trim(),dap:nv($('#dap').value),h:nv($('#h').value),x:nv($('#x').value),y:nv($('#y').value),z:nv($('#z').value),azul:$('#azul').checked,base:$('#base').checked,fauna:$('#fauna').checked,agua:$('#agua').checked,recep:$('#recep').checked,riesgo:$('#riesgo').checked,obs:$('#obs').value.trim()};
+const er=[];if(!r.num)er.push('Falta el N° de árbol.');
+const dup=allRows().find(o=>+o.num===r.num&&o.id!==editing);if(dup)er.push(`El N° ${r.num} ya existe. Usa el ${nextNum()}.`);
+if(r.dap==null)er.push('Falta el DAP.');else if(r.dap<10)er.push('DAP menor a 10 cm: no entra al censo.');
+if(isNaN(parseEst($('#est').value)))er.push('Estación inválida (ej. 0+070).');
+if(r.x!=null&&r.y!=null&&r.x>1e6&&r.y<1e6)er.push('X y Y parecen intercambiadas.');
+$('#err').innerHTML=er.map(esc).join('<br>');if(er.length)return;
+r.dap=Math.round(r.dap);
+const old=editing?S.rows.find(o=>o.id===editing):null;r.id=old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);r.foto=old?old.foto:'';
+if(shot){await redraw();const blob=await new Promise(res=>$('#prev').toBlob(res,'image/jpeg',.86));r.foto=fileName(r);await putPhoto(r.id,blob);downloadBlob(blob,r.foto)}
+if(old)Object.assign(old,r);else S.rows.push(r);S.rows.sort((a,b)=>a.num-b.num);save();
+toast(`Árbol ${r.num} guardado${shot?' · foto en Descargas':''}`);resetForm();render();window.scrollTo({top:0,behavior:'smooth'})};
 
-/* ---------- puntos ---------- */
-let pEdit=null;
-$('#pGps').onclick=()=>gps(u=>{$('#p-x').value=u.x.toFixed(2);$('#p-y').value=u.y.toFixed(2)});
-$('#pf').onsubmit=e=>{e.preventDefault();const est=parseEst($('#p-est').value);const p={tipo:$('#p-tipo').value,est:isNaN(est)?null:est,estTxt:est!=null&&!isNaN(est)?fmtEst(est):$('#p-est').value.trim(),lado:$('#p-lado').value,x:num($('#p-x').value),y:num($('#p-y').value),foto:$('#p-foto').value.trim(),desc:$('#p-desc').value.trim()};
-const m=xyCheck(p.x,p.y);if(m){toast(m)}
-const h=HOJA();if(pEdit){const i=h.pts.findIndex(o=>o.id===pEdit);h.pts[i]={...h.pts[i],...p}}else{p.id=uid();h.pts.push(p)}h.pts.sort((a,b)=>(a.est??1e9)-(b.est??1e9));touch(h);pEdit=null;$('#pf').reset();$('#pCancel').hidden=true;$('#pSave').textContent='Agregar punto';renderPts()};
-$('#pCancel').onclick=()=>{pEdit=null;$('#pf').reset();$('#pCancel').hidden=true;$('#pSave').textContent='Agregar punto'};
-function renderPts(){const h=HOJA();if(!h.pts.length){$('#ptList').innerHTML='<p class="empty">Sin puntos en esta hoja.</p>';return}
-$('#ptList').innerHTML='<div class="scroll"><table class="stack"><thead><tr><th>Tipo</th><th>Estación</th><th>Lado</th><th class="n">X</th><th class="n">Y</th><th>Foto</th><th>Descripción</th><th></th></tr></thead><tbody>'+h.pts.map(p=>`<tr><td>${esc(p.tipo)}</td><td class="n">${esc(p.estTxt)}</td><td>${esc(p.lado)}</td><td class="n">${esc(p.x??'')}</td><td class="n">${esc(p.y??'')}</td><td>${esc(p.foto)}</td><td>${esc(p.desc)}</td><td><button class="btn" data-e="${esc(p.id)}" style="min-height:40px;padding:4px 10px">Editar</button> <button class="btn dan" data-d="${esc(p.id)}" style="min-height:40px;padding:4px 10px">Quitar</button></td></tr>`).join('')+'</tbody></table></div>';
-$$('#ptList [data-e]').forEach(b=>b.onclick=()=>{const p=h.pts.find(o=>o.id===b.dataset.e);pEdit=p.id;$('#p-tipo').value=p.tipo;$('#p-est').value=p.estTxt;$('#p-lado').value=p.lado;$('#p-x').value=p.x??'';$('#p-y').value=p.y??'';$('#p-foto').value=p.foto;$('#p-desc').value=p.desc;$('#pCancel').hidden=false;$('#pSave').textContent='Guardar cambios';window.scrollTo(0,0)});
-$$('#ptList [data-d]').forEach(b=>b.onclick=()=>{const i=h.pts.findIndex(o=>o.id===b.dataset.d);const p=h.pts.splice(i,1)[0];touch(h);renderPts();toast('Punto quitado.',()=>{h.pts.splice(i,0,p);touch(h);renderPts()})})}
+function resetForm(keepCtx=true){editing=null;shot=null;xyLocked=false;$('#prev').style.display='none';$('#bCam').textContent='Tomar foto del árbol';$('#phHint').textContent='La foto sale con sello: N° de árbol, especie, UTM, altitud, fecha, hora y minimapa.';
+['com','cie','dap','h','obs'].forEach(k=>$('#'+k).value='');['azul','base','fauna','agua','recep','riesgo'].forEach(k=>$('#'+k).checked=false);$('#err').textContent='';
+if(fix)fillXY(fix);else['x','y','z'].forEach(k=>$('#'+k).value='');$('#bCancel').hidden=$('#bDel').hidden=true;$('#bSave').textContent='Guardar árbol';setNum(nextNum())}
+$('#bCancel').onclick=()=>resetForm();
+$('#bDel').onclick=async()=>{const i=S.rows.findIndex(o=>o.id===editing);if(i<0)return;const r=S.rows[i];if(!confirm(`¿Eliminar el árbol N° ${r.num}? Quedaría un salto en la numeración.`))return;S.rows.splice(i,1);await delPhoto(r.id);save();resetForm();render()};
+async function edit(id){const r=S.rows.find(o=>o.id===id);if(!r)return;resetForm();editing=id;xyLocked=true;
+$('#est').value=r.est||'';setLado(r.lado||'');['com','cie','dap','h','x','y','z','obs'].forEach(k=>$('#'+k).value=r[k]??'');['azul','base','fauna','agua','recep','riesgo'].forEach(k=>$('#'+k).checked=!!r[k]);
+setNum(r.num);$('#bCancel').hidden=$('#bDel').hidden=false;$('#bSave').textContent='Guardar cambios';
+const b=await getPhoto(id);if(b){const bmp=await createImageBitmap(b);const cv=$('#prev');cv.width=bmp.width;cv.height=bmp.height;cv.getContext('2d').drawImage(bmp,0,0);cv.style.display='block';$('#phHint').textContent='Foto guardada. Toma otra si quieres reemplazarla.'}
+$('#f').scrollIntoView({behavior:'smooth'})}
 
-/* ---------- resumen y control ---------- */
-function summary(id){const ts=allTrees(id);const by={};let GT=0,VT=0;for(const t of ts){const k=t.cie||t.com||'—';const s=by[k]||(by[k]={cie:t.cie,com:t.com,n:0,c:0,p:0,g:0,v:0});s.n++;t.acc==='Podar'?s.p++:s.c++;const g=G(t.dap)||0,v=V(t.dap,t.h)||0;s.g+=g;s.v+=v;GT+=g;VT+=v}
-const rows=Object.values(by).sort((a,b)=>b.g-a.g);rows.forEach(r=>r.dom=GT?r.g/GT*100:0);const corta=ts.filter(t=>t.acc!=='Podar').length;return{ts,rows,GT,VT,corta,poda:ts.length-corta,pl:corta*3}}
-function qc(id){const iv=S.docs[id],out=[],ts=allTrees(id);const nums=ts.map(t=>+t.num).filter(Boolean).sort((a,b)=>a-b);
-const cnt={};nums.forEach(n=>cnt[n]=(cnt[n]||0)+1);const dups=Object.keys(cnt).filter(k=>cnt[k]>1);if(dups.length)out.push(['err','Números duplicados: '+dups.join(', ')]);
-const max=nums[nums.length-1]||0,miss=[];for(let i=1;i<=max;i++)if(!cnt[i])miss.push(i);if(miss.length)out.push(['err',`Saltos en la numeración (${miss.length}): `+miss.slice(0,40).join(', ')+(miss.length>40?'…':'')]);
-if(ts.length&&!dups.length&&!miss.length)out.push(['ok',`Numeración correlativa completa: 1 a ${max} (${ts.length} filas).`]);
-for(const t of ts){const w=issues(t,t._h,iv).filter(x=>x[0]==='err'||/sin H|científico|foto|N° azul|eje|rango de la hoja/.test(x[1]));if(w.length)out.push([w.some(x=>x[0]==='err')?'err':'warn',w.map(x=>x[1]).join(', '),t])}
-const pre=ts.filter(t=>/Swietenia|Cedrela/i.test(t.cie)||/caoba|cedro/i.test(t.com));if(pre.length)out.push(['warn',`${pre.length} maderable(s) precioso(s) (Caoba/Cedro): documenta volumen exacto y destino legal de trozas.`]);
-const pat=ts.filter(t=>/Ceiba|Enterolobium|Ficus/i.test(t.cie));if(pat.length)out.push(['warn',`${pat.length} árbol(es) de gran porte (Ceiba, Guanacaste, Amate): verifica si es viable conservarlos.`]);
-const hs=hojas(id);if(hs.some(h=>!h.pts.some(p=>/Bacadilla/.test(p.tipo)))&&ts.length)out.push(['warn','Hay hojas sin bacadilla georreferenciada. Defínelas con su estación vial.']);
-const ck=['contrato','licencia','nombr','solv','topo','umas'].filter(k=>!iv.chk[k]);if(ck.length)out.push(['warn',`Checklist habilitante incompleto (${ck.length} de 6 pendientes).`]);
-const s=summary(id);if(ts.length)out.push(['ok',`Suma de dominancia: ${s.rows.reduce((a,r)=>a+r.dom,0).toFixed(2)} %`]);return out}
-function renderRes(){const id=S.cur.inv,s=summary(id);
-$('#kpis').innerHTML=`<div class="kpi big"><b>${s.corta}</b><span>árboles a cortar</span></div><div class="kpi big"><b>${s.pl}</b><span>plántulas a compensar (3:1)</span></div><div class="kpi"><b>${s.VT.toFixed(3)}</b><span>volumen total m³</span></div><div class="kpi"><b>${s.GT.toFixed(3)}</b><span>área basal total m²</span></div><div class="kpi"><b>${s.poda}</b><span>árboles a podar</span></div><div class="kpi"><b>${s.rows.length}</b><span>especies</span></div>`;
-$('#spTable').innerHTML=s.rows.length?'<table class="stack"><thead><tr><th>Nombre común</th><th>Nombre científico</th><th class="n">Corta</th><th class="n">Poda</th><th class="n">G m²</th><th class="n">Dominancia %</th><th class="n">V m³</th></tr></thead><tbody>'+s.rows.map(r=>`<tr><td>${esc(r.com)}</td><td><i>${esc(r.cie)}</i></td><td class="n">${r.c}</td><td class="n">${r.p}</td><td class="n">${r.g.toFixed(4)}</td><td class="n">${r.dom.toFixed(2)}</td><td class="n">${r.v.toFixed(4)}</td></tr>`).join('')+`<tr style="font-weight:600"><td>Total</td><td></td><td class="n">${s.corta}</td><td class="n">${s.poda}</td><td class="n">${s.GT.toFixed(4)}</td><td class="n">100.00</td><td class="n">${s.VT.toFixed(4)}</td></tr></tbody></table>`:'<p class="empty">Sin árboles todavía.</p>';
-const q=qc(id);$('#qcList').innerHTML=q.length?q.map((x,i)=>`<li><span class="tag ${x[0]==='err'?'err':x[0]==='ok'?'ok':''}">${x[0]==='err'?'corregir':x[0]==='ok'?'ok':'revisar'}</span> ${x[2]?`<a data-q="${esc(x[2].id)}">Árbol ${esc(x[2].num)}</a> (hoja ${esc(x[2]._h.n)}): `:''}${esc(x[1])}</li>`).join(''):'<li>Sin observaciones.</li>';
-$$('#qcList [data-q]').forEach(a=>a.onclick=()=>editTree(a.dataset.q))}
+const obsText=r=>[r.azul&&r.base?'Azul+Base':r.azul?'Azul':r.base?'Base':'',r.foto?'Foto OK':'',r.fauna?'Fauna/nido':'',r.agua?'Río/quebrada':'',r.recep?'Receptor sensible':'',r.riesgo?'Riesgo':'',r.obs].filter(Boolean).join('; ');
+const fx=v=>v==null?'':Number(v).toLocaleString('en-US',{maximumFractionDigits:0});
+function render(){$('#cnt').textContent=`Hoja ${S.hdr.hoja||1} · ${S.rows.length} árbol(es). Toca una fila para corregirla.`;
+$('#tbl').innerHTML=S.rows.length?`<table><thead><tr><th>N°</th><th>Est.</th><th>Lado</th><th>Nombre común</th><th>DAP</th><th>H</th><th>X</th><th>Y</th><th>Foto / Obs.</th></tr></thead><tbody>${S.rows.map(r=>`<tr data-id="${esc(r.id)}"><td><b>${esc(r.num)}</b></td><td>${esc(r.est)}</td><td>${esc(r.lado)}</td><td>${esc(r.com)}</td><td class="n">${esc(r.dap)}</td><td class="n">${esc(r.h??'')}</td><td class="n">${fx(r.x)}</td><td class="n">${fx(r.y)}</td><td>${esc(obsText(r))}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Los árboles que guardes aparecen aquí, en el orden del formato.</p>';
+document.querySelectorAll('#tbl tbody tr').forEach(t=>t.onclick=()=>edit(t.dataset.id))}
 
-/* ---------- exportar ---------- */
-let DL=null;(async()=>{try{if(window.claude&&claude.use)DL=await claude.use('downloads')}catch(e){}})();
-async function save(name,data,mime){if(DL){try{await DL.save({filename:name,data});toast('Archivo guardado: '+name)}catch(e){toast(e&&e.code==='declined'?'Descarga cancelada.':e&&e.code==='host_unavailable'?'Esta app no puede guardar archivos: abre la página en un navegador.':'No se pudo guardar el archivo.')}return}
-try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Archivo generado: '+name)}catch(e){toast('Esta vista no permite descargas; usa "Copiar tabla".')}}
-const slug=s=>String(s||'inventario').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_').slice(0,40);
-const csvCell=v=>{v=v==null?'':String(v);return/[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-const toCsv=rows=>'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
-const HEAD=['N° Árbol','Hoja','Fecha','Estación (Km)','Lado (I/D)','Dist. eje (m)','Nombre común','Nombre científico','DAP (cm)','Alt. H (m)','Área basal G (m²)','Volumen V (m³)','Coord. X (Este UTM)','Coord. Y (Norte UTM)','Altitud (msnm)','Acción','Condición de medición','N° azul 1.30 m','Punto testigo base','Foto','Sello verificado','Fauna/nido','Río/quebrada','Receptor sensible','Apto bacadilla','Riesgo/interfiere obra','Observaciones'];
-const yn=b=>b?'Sí':'No';
-const treeRow=t=>[t.num,t._h.n,t._h.fecha,t.estTxt,t.lado,t.dist??'',t.com,t.cie,t.dap,t.h??'',f4(G(t.dap)),f4(V(t.dap,t.h)),t.x??'',t.y??'',t.z??'',t.acc,t.med,yn(t.azul),yn(t.base),t.foto,yn(t.sello),yn(t.fauna),yn(t.agua),yn(t.recep),yn(t.bac),yn(t.riesgo),t.obs];
-const iname=()=>slug(INV().ruta||INV().proyecto);
-$('#eCsv').onclick=()=>save(`Anexo1_arboles_${iname()}.csv`,toCsv([HEAD,...allTrees(S.cur.inv).sort((a,b)=>a.num-b.num).map(treeRow)]),'text/csv');
-$('#eSp').onclick=()=>{const s=summary(S.cur.inv);save(`Resumen_especies_${iname()}.csv`,toCsv([['Nombre común','Nombre científico','Árboles a cortar','Árboles a podar','Área basal G (m²)','Dominancia (%)','Volumen V (m³)'],...s.rows.map(r=>[r.com,r.cie,r.c,r.p,r.g.toFixed(4),r.dom.toFixed(2),r.v.toFixed(4)]),['TOTAL','',s.corta,s.poda,s.GT.toFixed(4),'100.00',s.VT.toFixed(4)],[],['Compromiso de reforestación (PCM-02-2006): plántulas certificadas','',s.pl]]),'text/csv')};
-$('#ePts').onclick=()=>save(`Limites_puntos_${iname()}.csv`,toCsv([['Hoja','Fecha','Tipo','Estación (Km)','Lado','Coord. X (Este UTM)','Coord. Y (Norte UTM)','Foto','Descripción'],...hojas(S.cur.inv).flatMap(h=>h.pts.map(p=>[h.n,h.fecha,p.tipo,p.estTxt,p.lado,p.x??'',p.y??'',p.foto,p.desc]))]),'text/csv');
-$('#eCopy').onclick=async()=>{const tsv=[HEAD,...allTrees(S.cur.inv).sort((a,b)=>a.num-b.num).map(treeRow)].map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');try{await navigator.clipboard.writeText(tsv);toast('Tabla copiada: pégala en la celda A1 de Excel.')}catch(e){toast('No se pudo copiar en esta vista.')}};
-$('#eJson').onclick=()=>{const id=S.cur.inv;save(`Respaldo_${iname()}_${today()}.json`,JSON.stringify({app:'invForestalVial',v:1,docs:[S.docs[id],...hojas(id)]},null,1),'application/json')};
-$('#iJson').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.docs))throw 0;let n=0;for(const d of j.docs){if(!d||!/^(inv|hoja)-/.test(d.id))continue;delete S.del[d.id];const l=S.docs[d.id];if(!l||(d.updatedAt||0)>=(l.updatedAt||0)){touch(d);n++}}const iv=j.docs.find(d=>d&&d.kind==='inv');if(iv)S.cur.inv=iv.id;S.cur.hoja=null;ensure();renderAll();toast(`Respaldo importado (${n} registros).`)}catch(err){toast('El archivo no es un respaldo válido.')}e.target.value=''};
+/* ---- formato imprimible ---- */
+async function showFmt(){const h=S.hdr,rows=S.rows,fd=h.fecha?h.fecha.split('-').reverse().join('/'):'____/____/______';
+const pad=Math.max(0,12-rows.length);
+let html=`<div class="bar"><button class="btn pri" id="pPrint">Imprimir / guardar PDF</button><button class="btn" id="pClose">Cerrar</button></div>
+<h3>ANEXO · FORMATO DE HOJA DE CAMPO — INVENTARIO FORESTAL AL 100%</h3><div class="hd">
+<div><b>Proyecto Vial:</b> ${esc(h.proyecto)}</div><div><b>Ruta / Tramo:</b> ${esc(h.ruta)}</div>
+<div><b>Municipio(s):</b> ${esc(h.munis)}</div><div><b>Departamento(s):</b> ${esc(h.deptos)}</div>
+<div><b>Estación Ini./Fin:</b> Km ${esc(h.ini||'______')} a Km ${esc(h.fin||'______')}</div><div><b>Fecha / Hoja N°:</b> ${esc(fd)} | ${esc(h.hoja||'___')} de ${esc(h.de||'___')}</div>
+<div><b>Técnico Forestal:</b> ${esc(h.tecnico)}</div><div><b>COLPROFORH / GPS:</b> N° ${esc(h.colpro||'________')} | UTM WGS84 16N</div></div>
+<table><thead><tr><th>N° Árbol</th><th>Estación (Km)</th><th>Lado (I/D)</th><th>Nombre Común</th><th>DAP (cm)</th><th>Alt. H (m)</th><th>Coord. X (Este UTM)</th><th>Coord. Y (Norte UTM)</th><th>Foto / Observaciones (Marca, fauna, riesgo)</th></tr></thead><tbody>
+${rows.map(r=>`<tr><td style="text-align:center">${esc(r.num)}</td><td style="text-align:center">${esc(r.est)}</td><td style="text-align:center">${esc(r.lado)}</td><td>${esc(r.com)}${r.cie?`<br><i>${esc(r.cie)}</i>`:''}</td><td style="text-align:right">${esc(r.dap)}</td><td style="text-align:right">${r.h!=null?(+r.h).toFixed(1):''}</td><td style="text-align:right">${fx(r.x)}</td><td style="text-align:right">${fx(r.y)}</td><td>${esc(obsText(r))}</td></tr>`).join('')}
+${('<tr>'+'<td></td>'.repeat(9)+'</tr>').repeat(Math.max(1,pad))}</tbody></table>
+<div class="ft">Recordatorio de campo: Límite = Estaca Roja / Anillo Blanco (NO cortar) | Corta = N° Azul/Celeste a 1.30 m + Punto Base | Medir DAP ≥ 10 cm desde lado superior en taludes</div>
+<div class="sg"><span>Técnico Forestal · COLPROFORH ${esc(h.colpro)}</span><span>Auxiliar de medición</span><span>Revisado</span></div>`;
+const ph=[];for(const r of rows){const b=await getPhoto(r.id);if(b)ph.push(`<figure><img src="${URL.createObjectURL(b)}" alt=""><figcaption>Árbol N° ${esc(r.num)} · ${esc(r.com)} · Est. ${esc(r.est)}</figcaption></figure>`)}
+if(ph.length)html+=`<div class="pb"><h3>REGISTRO FOTOGRÁFICO GEORREFERENCIADO · Hoja ${esc(h.hoja||'')}</h3><div class="ph">${ph.join('')}</div></div>`;
+const f=$('#fmt');f.innerHTML=html;f.style.display='block';$('#pPrint').onclick=()=>window.print();$('#pClose').onclick=()=>{f.style.display='none';f.innerHTML=''}}
+$('#bFmt').onclick=showFmt;
 
-function sheetHTML(hs){const iv=INV();const total=hojas(iv.id).length;
-const css='@page{size:A4 landscape;margin:10mm}body{font:11px Arial,sans-serif;color:#000;margin:0}.pg{page-break-after:always;padding:4px}.pg:last-child{page-break-after:auto}h1{font-size:14px;margin:0 0 2px;background:#17402f;color:#fff;padding:6px 8px}.hd{display:grid;grid-template-columns:1fr 1fr;border:1px solid #000;border-top:0}.hd div{border-bottom:1px solid #999;padding:4px 6px}.hd div:nth-child(odd){border-right:1px solid #999}.hd b{display:inline-block;min-width:120px}table{width:100%;border-collapse:collapse;margin-top:8px}th{background:#17402f;color:#fff;font-size:10px;padding:4px;border:1px solid #000}td{border:1px solid #000;padding:3px 4px;height:20px;vertical-align:top}td.c{text-align:center}td.r{text-align:right}.ft{margin-top:8px;font-size:10px;border:1px solid #000;padding:5px;background:#eef5f1}.sg{display:flex;justify-content:space-between;margin-top:26px;font-size:11px}.sg span{border-top:1px solid #000;padding-top:3px;width:30%;text-align:center}.tot{font-weight:bold;background:#f2f2f2}';
-const pages=hs.map(h=>{const rows=h.trees.map(t=>`<tr><td class="c">${esc(t.num)}</td><td class="c">${esc(t.estTxt)}</td><td class="c">${esc(t.lado)}</td><td>${esc(t.com)}${t.cie?`<br><i>${esc(t.cie)}</i>`:''}</td><td class="r">${esc(t.dap)}</td><td class="r">${t.h!=null?esc((+t.h).toFixed(1)):''}</td><td class="r">${t.x!=null?esc(Number(t.x).toLocaleString('en-US',{maximumFractionDigits:2})):''}</td><td class="r">${t.y!=null?esc(Number(t.y).toLocaleString('en-US',{maximumFractionDigits:2})):''}</td><td class="r">${f4(V(t.dap,t.h))}</td><td>${esc(obsText(t))}</td></tr>`).join('');
-const pad=Math.max(0,12-h.trees.length);const blank='<tr>'+'<td></td>'.repeat(10)+'</tr>';const vt=h.trees.reduce((s,t)=>s+(V(t.dap,t.h)||0),0);
-const pts=h.pts.length?`<table><thead><tr><th>Límite / punto</th><th>Estación</th><th>Lado</th><th>Coord. X</th><th>Coord. Y</th><th>Foto</th><th>Descripción</th></tr></thead><tbody>${h.pts.map(p=>`<tr><td>${esc(p.tipo)}</td><td class="c">${esc(p.estTxt)}</td><td class="c">${esc(p.lado)}</td><td class="r">${esc(p.x??'')}</td><td class="r">${esc(p.y??'')}</td><td>${esc(p.foto)}</td><td>${esc(p.desc)}</td></tr>`).join('')}</tbody></table>`:'';
-const fd=h.fecha?h.fecha.split('-').reverse().join('/'):'____/____/______';
-return`<div class="pg"><h1>ANEXO · FORMATO DE HOJA DE CAMPO — INVENTARIO FORESTAL AL 100%</h1><div class="hd"><div><b>Proyecto Vial:</b> ${esc(iv.proyecto)}</div><div><b>Ruta / Tramo:</b> ${esc(iv.ruta)}</div><div><b>Municipio(s):</b> ${esc(h.muni||iv.municipios)}</div><div><b>Departamento(s):</b> ${esc(iv.deptos)}</div><div><b>Estación Ini./Fin:</b> Km ${esc(h.ini||'______')} a Km ${esc(h.fin||'______')}</div><div><b>Fecha / Hoja N°:</b> ${esc(fd)} | ${esc(h.n)} de ${esc(h.de||total)}</div><div><b>Técnico Forestal:</b> ${esc(iv.tecnico)}</div><div><b>COLPROFORH / GPS:</b> N° ${esc(iv.colpro||'________')} | UTM WGS84 16N${iv.gps?' · '+esc(iv.gps):''}</div>${h.aux1||h.aux2?`<div><b>Aux. medición:</b> ${esc(h.aux1)}</div><div><b>Aux. seguridad vial:</b> ${esc(h.aux2)}</div>`:''}</div>
-<table><thead><tr><th>N° Árbol</th><th>Estación (Km)</th><th>Lado (I/D)</th><th>Nombre Común</th><th>DAP (cm)</th><th>Alt. H (m)</th><th>Coord. X (Este UTM)</th><th>Coord. Y (Norte UTM)</th><th>Vol. (m³)</th><th>Foto / Observaciones (Marca, fauna, riesgo)</th></tr></thead><tbody>${rows}${blank.repeat(pad)}<tr class="tot"><td colspan="8">Total hoja: ${h.trees.length} árbol(es)</td><td class="r">${vt.toFixed(4)}</td><td></td></tr></tbody></table>${pts}
-<div class="ft">Recordatorio de campo: Límite = Estaca Roja / Anillo Blanco (NO cortar) | Corta = N° Azul/Celeste a 1.30 m + Punto Base | Medir DAP ≥ 10 cm desde lado superior en taludes. Vol. = DAP² × 0.00007854 × H × 0.5</div>
-<div class="sg"><span>Técnico Forestal · COLPROFORH ${esc(iv.colpro)}</span><span>Aux. de medición / marcación</span><span>Revisado (ICF)</span></div></div>`}).join('');
-return`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Hoja de campo · ${esc(iv.ruta||iv.proyecto)}</title><style>${css}</style></head><body>${pages}</body></html>`}
-$('#eHoja').onclick=()=>{const h=HOJA();save(`Hoja_campo_${iname()}_H${h.n}.html`,sheetHTML([h]),'text/html')};
-$('#eHojas').onclick=()=>save(`Hojas_campo_${iname()}.html`,sheetHTML(hojas(S.cur.inv)),'text/html');
+/* ---- CSV ---- */
+$('#bCsv').onclick=async()=>{const h=S.hdr;const head=['N° Árbol','Estación (Km)','Lado (I/D)','Nombre común','Nombre científico','DAP (cm)','Alt. H (m)','Coord. X (Este UTM)','Coord. Y (Norte UTM)','Altitud (m)','Foto','Foto / Observaciones'];
+const cell=v=>{v=v==null?'':String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const meta=[['Proyecto vial',h.proyecto],['Ruta / Tramo',h.ruta],['Municipio(s)',h.munis],['Departamento(s)',h.deptos],['Estación Ini./Fin',`${h.ini||''} a ${h.fin||''}`],['Fecha / Hoja N°',`${h.fecha||''} | ${h.hoja||''} de ${h.de||''}`],['Técnico forestal',h.tecnico],['COLPROFORH / GPS',`${h.colpro||''} | UTM WGS84 16N`],[]];
+const csv='﻿'+[...meta,head,...S.rows.map(r=>[r.num,r.est,r.lado,r.com,r.cie,r.dap,r.h,r.x,r.y,r.z,r.foto,obsText(r)])].map(r=>r.map(cell).join(',')).join('\r\n');
+const name=`Hoja_${h.hoja||1}_${(h.ruta||h.proyecto||'inventario').replace(/[^\w]+/g,'_').slice(0,30)}.csv`;const blob=new Blob([csv],{type:'text/csv'});
+try{const file=new File([blob],name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e.name==='AbortError')return}
+downloadBlob(blob,name)};
 
-function renderAll(){ensure();renderCtx();renderEnc();if(!editing)setNum(nextNum());renderList();renderPts();if($('#v-res').classList.contains('on'))renderRes()}
-ensure();seg('t-acc','Extraer');renderAll();resetForm();
+/* ---- terminar hoja ---- */
+$('#bNew').onclick=()=>{if(!S.rows.length){toast('Esta hoja no tiene árboles todavía.');return}
+if(!confirm(`¿Terminar la hoja ${S.hdr.hoja||1}? Antes guarda el PDF del formato y el Excel. La numeración sigue en el ${nextNum()}.`))return;
+S.arch.push({hdr:{...S.hdr},rows:S.rows});S.rows=[];S.hdr.hoja=(+S.hdr.hoja||1)+1;S.hdr.fecha=today();S.hdr.ini=S.hdr.fin||'';S.hdr.fin='';save();
+document.querySelectorAll('[data-h]').forEach(el=>el.value=S.hdr[el.dataset.h]??'');hdrSum();resetForm();render();$('#hdrBox').open=true;toast('Hoja nueva lista. Revisa la estación final.')};
+
+setLado('');resetForm();render();
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
 </html>
