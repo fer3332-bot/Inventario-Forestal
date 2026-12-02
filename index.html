@@ -11,19 +11,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#f2f5f1;--card:#fff;--ink:#14211b;--mut:#5b6b62;--line:#d3dcd5;--forest:#17402f;--blue:#1592d1;--red:#b8322a;--amber:#8a5a00;--ok:#1f7a4a}
+:root{--bg:#f2f5f1;--card:#fff;--ink:#14211b;--mut:#5b6b62;--line:#d3dcd5;--forest:#17402f;--blue:#1592d1;--red:#b8322a;--amber:#8a5a00}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:30px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
 header{background:var(--forest);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px}
-header h1{font-size:18px;margin:0;line-height:1.15}header h1 small{display:block;font-weight:400;font-size:12px;opacity:.8}
+header h1{font-size:18px;margin:0;line-height:1.15}header h1 small{display:block;font-weight:400;font-size:12px;opacity:.85}
 #gps{font-size:13px;padding:5px 10px;border-radius:99px;background:#8a5a00;white-space:nowrap}
 #gps.ok{background:#2f7a59}#gps.bad{background:#b8322a}
 main{max-width:760px;margin:0 auto;padding:12px}
+.view{display:none}.view.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
-details.card summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
-details.card summary::after{content:"Editar";font-weight:500;font-size:14px;color:var(--blue)}details[open].card summary::after{content:"Cerrar"}
-#hdrSum{font-weight:400;font-size:13px;color:var(--mut);display:block}
-h2{font-size:22px;margin:0}
+h2{font-size:22px;margin:0;line-height:1.15}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600;color:var(--mut)}
@@ -38,194 +36,243 @@ input.bad{border-color:var(--red)}
 .btn.pri{background:var(--forest);border-color:var(--forest);color:#fff}
 .btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.dan{color:var(--red);border-color:var(--red)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row .btn{flex:1 1 140px}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row .btn{flex:1 1 130px}
 .top{display:flex;align-items:center;gap:12px}
 .badge{background:var(--blue);color:#fff;font-weight:800;font-size:22px;border-radius:8px;padding:4px 12px;min-width:64px;text-align:center}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{display:flex;flex-direction:row;align-items:center;color:var(--ink);font-weight:500;gap:6px;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;min-height:42px;font-size:14px;background:#fbfcfa}
+.hojaBar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#e3efe8;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:14px}
+.meter{flex:1;height:8px;background:#c9dbd0;border-radius:9px;overflow:hidden;max-width:160px}.meter i{display:block;height:100%;background:var(--forest)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:flex;flex-direction:row;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;min-height:42px;font-size:14px;background:#fbfcfa;color:var(--ink);font-weight:500}
 .chip input{width:20px;height:20px;min-height:0;accent-color:var(--forest)}
 #photoBox{margin-top:12px;border:2px dashed var(--line);border-radius:10px;padding:10px;text-align:center}
 #prev{max-width:100%;border-radius:6px;display:none;margin:0 auto}
 .hint{font-size:13px;color:var(--mut);font-weight:400}
-.msg{font-size:14px;margin-top:8px}.msg.err{color:var(--red)}.msg.warn{color:var(--amber)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{background:var(--forest);color:#fff;font-size:12px;padding:6px 4px;text-align:left}
-td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
-td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tbody tr{cursor:pointer}tbody tr:active{background:#e6f3fb}
-.scroll{overflow-x:auto}
-.empty{color:var(--mut);text-align:center;padding:18px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0d1f17;color:#fff;padding:12px 16px;border-radius:10px;font-size:15px;display:none;z-index:9;max-width:92vw}
-/* formato imprimible */
-#fmt{display:none;background:#fff;color:#000;position:fixed;inset:0;overflow:auto;z-index:20;padding:12px;font:11px Arial,sans-serif}
-#fmt .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:15px}
-#fmt h3{font-size:13px;margin:0;background:#17402f;color:#fff;padding:6px 8px}
-#fmt .hd{display:grid;grid-template-columns:1fr 1fr;border:1px solid #000;border-top:0}
-#fmt .hd div{border-bottom:1px solid #999;padding:4px 6px}#fmt .hd div:nth-child(odd){border-right:1px solid #999}
-#fmt table{font-size:10.5px;margin-top:8px}#fmt th{border:1px solid #000;font-size:10px;text-align:center}#fmt td{border:1px solid #000;padding:3px;height:20px}
-#fmt .ft{margin-top:8px;font-size:10px;border:1px solid #000;padding:5px;background:#eef5f1}
-#fmt .sg{display:flex;justify-content:space-between;margin-top:30px}#fmt .sg span{border-top:1px solid #000;width:30%;text-align:center;padding-top:3px}
-#fmt .ph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#fmt .ph img{width:100%;border:1px solid #000}#fmt .ph figure{margin:0;break-inside:avoid}#fmt figcaption{font-size:10px}
-#fmt .pb{break-before:page;page-break-before:always}
+.err{font-size:14px;color:var(--red);margin-top:8px}
+/* lista */
+.grp{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 2px 8px;flex-wrap:wrap}
+.grp b{font-size:18px}.grp span{font-size:13px;color:var(--mut)}
+.tree{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.tree:active{background:#e6f3fb}
+.tree .th{width:64px;height:64px;border-radius:8px;background:#dfe7e1 center/cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut)}
+.tree .nb{font-weight:800;color:#fff;background:var(--blue);border-radius:6px;padding:1px 8px;margin-right:6px}
+.tree .t1{font-weight:600}.tree .t2{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;border-radius:4px;padding:0 6px;margin-right:4px;background:#f6e9cf;color:var(--amber)}
+#q{margin-bottom:4px}
+.empty{color:var(--mut);text-align:center;padding:24px}
+/* detalle */
+#det{position:fixed;inset:0;background:var(--bg);z-index:15;overflow:auto;display:none}
+#det .in{max-width:760px;margin:0 auto;padding:12px}
+#det img{width:100%;border-radius:10px;display:block;background:#dfe7e1}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
+dt{color:var(--mut)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+nav.bot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav.bot button{flex:1;min-height:60px;border:0;background:none;font:600 15px system-ui;color:var(--mut);border-top:3px solid transparent}
+nav.bot button[aria-selected=true]{color:var(--forest);border-top-color:var(--forest)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+#modal .box{background:#fff;border-radius:14px;padding:20px;max-width:420px;width:100%}
+#modal h3{margin:0 0 8px;font-size:21px}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#0d1f17;color:#fff;padding:12px 16px;border-radius:10px;font-size:15px;display:none;z-index:40;max-width:92vw}
 @media(max-width:520px){.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media print{@page{size:A4 landscape;margin:9mm}body{padding:0;background:#fff}body>*:not(#fmt){display:none!important}#fmt{display:block!important;position:static;padding:0;overflow:visible}#fmt .bar{display:none}#fmt th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<header><h1>Hoja de campo · Inventario forestal<small>Anexo · Censo al 100% · UTM WGS84 16N</small></h1><span id="gps">GPS: buscando…</span></header>
+<header><h1>Hoja de campo · Inventario forestal<small id="hsub">Censo al 100% · UTM WGS84 16N</small></h1><span style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span id="gps">GPS: buscando…</span><span id="cloud" style="font-size:12px;opacity:.9">Nube: no conectada</span></span></header>
 <main>
-<details class="card" id="hdrBox"><summary><span>Encabezado de la hoja<span id="hdrSum"></span></span></summary>
-  <div class="g2">
-    <label>Proyecto vial<input data-h="proyecto"></label>
-    <label>Ruta / Tramo<input data-h="ruta"></label>
-    <label>Municipio(s)<input data-h="munis"></label>
-    <label>Departamento(s)<input data-h="deptos"></label>
-    <label>Estación inicial (Km)<input data-h="ini" placeholder="0+000"></label>
-    <label>Estación final (Km)<input data-h="fin" placeholder="0+500"></label>
-    <label>Fecha<input data-h="fecha" type="date"></label>
-    <label>Hoja N° / de<span style="display:flex;gap:6px"><input data-h="hoja" type="number" inputmode="numeric" min="1"><input data-h="de" type="number" inputmode="numeric" min="1" placeholder="de"></span></label>
-    <label>Técnico forestal<input data-h="tecnico"></label>
-    <label>N° COLPROFORH<input data-h="colpro"></label>
-  </div>
-</details>
+<!-- REGISTRAR -->
+<section class="view on" id="v-reg">
+  <div class="hojaBar"><span id="hojaTxt">Hoja 1 · árbol 1 de 20</span><div class="meter"><i id="hojaMeter" style="width:0"></i></div></div>
+  <form class="card" id="f" autocomplete="off">
+    <div class="top"><span class="badge" id="badge">1</span><div><h2 id="ftitle">Árbol N° 1</h2><span class="hint">N° azul a 1.30 m hacia la vía + punto en la base</span></div></div>
+    <div class="g3">
+      <label>N° árbol<input id="num" type="number" inputmode="numeric" min="1" required></label>
+      <label>Estación (Km)<input id="est" placeholder="0+070"></label>
+      <label>Lado (I/D)<div class="seg" id="lado"><button type="button" data-v="I">I</button><button type="button" data-v="D">D</button></div></label>
+    </div>
+    <div class="g2">
+      <label>Nombre común<input id="com" list="sp" required></label>
+      <label>Nombre científico<input id="cie" style="font-style:italic"></label>
+    </div>
+    <div class="g2">
+      <label>DAP (cm) · ≥ 10<input id="dap" type="number" inputmode="numeric" step="1" required></label>
+      <label>Alt. H (m)<input id="h" type="number" inputmode="decimal" step="0.1"></label>
+    </div>
+    <div class="g3">
+      <label>Coord. X (Este)<input id="x" type="number" inputmode="decimal" step="0.01"></label>
+      <label>Coord. Y (Norte)<input id="y" type="number" inputmode="decimal" step="0.01"></label>
+      <label>Altitud (m)<input id="z" type="number" inputmode="decimal" step="1"></label>
+    </div>
+    <div class="hint" id="xyHint" style="margin-top:6px">Las coordenadas se llenan solas con el GPS del celular.</div>
+    <div id="photoBox">
+      <canvas id="prev"></canvas>
+      <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+      <div class="row" style="margin-top:6px"><button type="button" class="btn blue" id="bCam">Tomar foto del árbol</button></div>
+      <div class="hint" id="phHint">La foto sale con sello: N° de árbol, especie, UTM, altitud, fecha, hora y minimapa.</div>
+    </div>
+    <label style="margin-top:12px">Observaciones (marca, fauna, riesgo)</label>
+    <div class="chips">
+      <label class="chip"><input type="checkbox" id="azul">N° azul</label>
+      <label class="chip"><input type="checkbox" id="base">Punto base</label>
+      <label class="chip"><input type="checkbox" id="fauna">Fauna / nido</label>
+      <label class="chip"><input type="checkbox" id="agua">Río / quebrada</label>
+      <label class="chip"><input type="checkbox" id="recep">Receptor sensible</label>
+      <label class="chip"><input type="checkbox" id="riesgo">Riesgo</label>
+    </div>
+    <textarea id="obs" style="margin-top:8px" placeholder="Otra observación"></textarea>
+    <div class="err" id="err"></div>
+    <div class="row"><button class="btn pri" type="submit" id="bSave">Guardar árbol</button><button class="btn" type="button" id="bCancel" hidden>Cancelar</button><button class="btn dan" type="button" id="bDel" hidden>Eliminar</button></div>
+  </form>
+</section>
 
-<form class="card" id="f" autocomplete="off">
-  <div class="top"><span class="badge" id="badge">1</span><div><h2 id="ftitle">Árbol N° 1</h2><span class="hint">N° azul a 1.30 m hacia la vía + punto en la base</span></div></div>
-  <div class="g3">
-    <label>N° árbol<input id="num" type="number" inputmode="numeric" min="1" required></label>
-    <label>Estación (Km)<input id="est" placeholder="0+070"></label>
-    <label>Lado (I/D)<div class="seg" id="lado"><button type="button" data-v="I">I</button><button type="button" data-v="D">D</button></div></label>
+<!-- ÁRBOLES -->
+<section class="view" id="v-list">
+  <div class="card">
+    <h2 id="listTitle">Árboles inventariados</h2>
+    <div class="hint" id="listSub"></div>
+    <div class="row"><button class="btn pri" id="bXls">Exportar Excel</button><button class="btn" id="bNewHoja">Empezar hoja nueva</button></div>
   </div>
-  <div class="g2">
-    <label>Nombre común<input id="com" list="sp" required></label>
-    <label>Nombre científico<input id="cie" style="font-style:italic"></label>
-  </div>
-  <div class="g2">
-    <label>DAP (cm) · ≥ 10<input id="dap" type="number" inputmode="numeric" step="1" required></label>
-    <label>Alt. H (m)<input id="h" type="number" inputmode="decimal" step="0.1"></label>
-  </div>
-  <div class="g3">
-    <label>Coord. X (Este)<input id="x" type="number" inputmode="decimal" step="0.01"></label>
-    <label>Coord. Y (Norte)<input id="y" type="number" inputmode="decimal" step="0.01"></label>
-    <label>Altitud (m)<input id="z" type="number" inputmode="decimal" step="1"></label>
-  </div>
-  <div class="hint" id="xyHint" style="margin-top:6px">Las coordenadas se llenan solas con el GPS del celular.</div>
+  <input id="q" type="search" placeholder="Buscar N° o especie">
+  <div id="list"></div>
+</section>
 
-  <div id="photoBox">
-    <canvas id="prev"></canvas>
-    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
-    <div class="row" style="margin-top:6px"><button type="button" class="btn blue" id="bCam">Tomar foto del árbol</button></div>
-    <div class="hint" id="phHint">La foto sale con sello: N° de árbol, especie, UTM, altitud, fecha, hora y minimapa.</div>
+<!-- PROYECTO -->
+<section class="view" id="v-proj">
+  <div class="card">
+    <h2>Información del proyecto</h2>
+    <p class="hint">Se llena una sola vez y queda guardada. Sale en el encabezado de todas las hojas.</p>
+    <div class="g2">
+      <label>Proyecto vial<input data-h="proyecto"></label>
+      <label>Ruta / Tramo<input data-h="ruta"></label>
+      <label>Municipio(s)<input data-h="munis"></label>
+      <label>Departamento(s)<input data-h="deptos"></label>
+      <label>Técnico forestal<input data-h="tecnico"></label>
+      <label>N° COLPROFORH<input data-h="colpro"></label>
+    </div>
+    <div class="row"><button class="btn pri" id="bProjOk">Listo</button></div>
   </div>
-
-  <label style="margin-top:12px">Foto / Observaciones (marca, fauna, riesgo)</label>
-  <div class="chips">
-    <label class="chip"><input type="checkbox" id="azul">N° azul</label>
-    <label class="chip"><input type="checkbox" id="base">Punto base</label>
-    <label class="chip"><input type="checkbox" id="fauna">Fauna / nido</label>
-    <label class="chip"><input type="checkbox" id="agua">Río / quebrada</label>
-    <label class="chip"><input type="checkbox" id="recep">Receptor sensible</label>
-    <label class="chip"><input type="checkbox" id="riesgo">Riesgo</label>
-  </div>
-  <textarea id="obs" style="margin-top:8px" placeholder="Otra observación"></textarea>
-  <div class="msg err" id="err"></div>
-  <div class="row"><button class="btn pri" type="submit" id="bSave">Guardar árbol</button><button class="btn" type="button" id="bCancel" hidden>Cancelar</button><button class="btn dan" type="button" id="bDel" hidden>Eliminar</button></div>
-</form>
-
-<section class="card">
-  <h2 style="font-size:19px">Formato de esta hoja</h2><div class="hint" id="cnt"></div>
-  <div class="scroll" id="tbl" style="margin-top:8px"></div>
-  <div class="row">
-    <button class="btn pri" id="bFmt">Ver formato / PDF</button>
-    <button class="btn" id="bCsv">Excel (CSV)</button>
-    <button class="btn" id="bNew">Terminar hoja</button>
+  <div class="card">
+    <h2>Respaldo en Google Drive</h2>
+    <p class="hint">Cada árbol y su foto se suben solos a tu Drive cuando hay señal. Con el mismo enlace, otro celular descarga todo y sigue donde ibas.</p>
+    <div id="cloudOff">
+      <label>URL del script (termina en /exec)<input id="cUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <label style="margin-top:10px">Clave<input id="cKey"></label>
+      <div class="row"><button class="btn pri" id="bConnect">Conectar</button></div>
+    </div>
+    <div id="cloudOn" hidden>
+      <p id="cloudTxt" style="margin:6px 0"></p>
+      <div class="row"><button class="btn pri" id="bSync">Sincronizar ahora</button><button class="btn" id="bLink">Enlace para otro celular</button></div>
+      <div class="row"><a class="btn" id="aSheet" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" hidden>Abrir Hoja de Google</a><button class="btn dan" id="bDisc">Desconectar</button></div>
+    </div>
   </div>
 </section>
 </main>
 
-<div id="fmt"></div>
+<div id="det"><div class="in" id="detIn"></div></div>
+<div id="modal"><div class="box" id="mBox"></div></div>
 <div id="toast"></div>
+<nav class="bot"><button data-v="reg" aria-selected="true">Registrar</button><button data-v="list" aria-selected="false" id="navList">Árboles</button><button data-v="proj" aria-selected="false">Proyecto</button></nav>
 <datalist id="sp"></datalist>
 
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const nv=v=>v===''||v==null||isNaN(+v)?null:+v;
+const POR_HOJA=20;
 const SP={'Guanacaste':'Enterolobium cyclocarpum','Madreado':'Gliricidia sepium','Cortez':'Tabebuia chrysantha','Guásimo':'Guazuma ulmifolia','Caulote':'Guazuma ulmifolia','Ceiba':'Ceiba pentandra','Caoba':'Swietenia macrophylla','Cedro':'Cedrela odorata','Ciruelo':'Spondias sp.','Jobo':'Spondias sp.','Acacia':'Cassia siamea','Acacia roja':'Delonix regia','Amate':'Ficus sp.'};
 $('#sp').innerHTML=Object.keys(SP).map(k=>`<option value="${k}">`).join('');
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)};
+function modal(html){$('#mBox').innerHTML=html;$('#modal').style.display='flex'}
+const closeModal=()=>$('#modal').style.display='none';
 
-/* ---- datos ---- */
+/* ---------- datos ---------- */
 const KEY='hojaCampoForestal.v1';
-let S={hdr:{fecha:today(),hoja:1},rows:[],arch:[]};
+let S={hdr:{},hojas:{},cur:1,rows:[],dirty:[],pq:[],need:[],dels:{},projAt:0,projDirty:false};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+// migración de la versión anterior
+if(S.arch){S.rows=[...S.arch.flatMap(a=>a.rows),...S.rows];delete S.arch}
+S.hojas=S.hojas||{};S.dirty=S.dirty||[];S.pq=S.pq||[];S.need=S.need||[];S.dels=S.dels||{};S.projAt=S.projAt||0;
+if(S.rows.some(r=>!r.hoja)){S.rows.sort((a,b)=>a.num-b.num);S.rows.forEach((r,i)=>{if(!r.hoja)r.hoja=Math.floor(i/POR_HOJA)+1;if(!S.hojas[r.hoja])S.hojas[r.hoja]={fecha:S.hdr.fecha||today()}});S.cur=Math.max(1,...S.rows.map(r=>r.hoja))}
+['fecha','hoja','de','ini','fin'].forEach(k=>delete S.hdr[k]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar en el teléfono')}};
-const allRows=()=>[...S.arch.flatMap(a=>a.rows),...S.rows];
-const nextNum=()=>Math.max(0,...allRows().map(r=>+r.num||0))+1;
+save();
+const touchProj=()=>{S.projAt=Date.now();S.projDirty=true;save();kick()};
+const markDirty=id=>{if(!S.dirty.includes(id))S.dirty.push(id);save()};
+const queuePhoto=(id,t)=>{if(!S.pq.some(q=>q.id===id&&q.t===t))S.pq.push({id,t});save()};
+let kick=()=>{};
+const nextNum=()=>Math.max(0,...S.rows.map(r=>+r.num||0))+1;
+const inHoja=n=>S.rows.filter(r=>r.hoja===n);
+const hojaNums=()=>[...new Set(S.rows.map(r=>r.hoja))].sort((a,b)=>a-b);
+const hojaActiva=()=>{let n=S.cur||1;if(inHoja(n).length>=POR_HOJA)n++;return n};
 
-/* fotos en IndexedDB */
+/* fotos (IndexedDB) */
 const DB=new Promise(res=>{try{const q=indexedDB.open('hojaCampoFotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
 const idb=async(mode,fn)=>{const db=await DB;if(!db)return null;return new Promise(r=>{const tx=db.transaction('f',mode);const q=fn(tx.objectStore('f'));tx.oncomplete=()=>r(q&&q.result);tx.onerror=()=>r(null)})};
-const putPhoto=(id,b)=>idb('readwrite',s=>s.put(b,id)), getPhoto=id=>idb('readonly',s=>s.get(id)), delPhoto=id=>idb('readwrite',s=>s.delete(id));
+const put=(k,b)=>idb('readwrite',s=>s.put(b,k)),get=k=>idb('readonly',s=>s.get(k)),del=k=>idb('readwrite',s=>s.delete(k));
+const getFoto=async id=>(await get('f:'+id))||(await get(id));
 
-/* ---- estaciones ---- */
+/* estaciones */
 function parseEst(s){s=String(s||'').trim().replace(/\s/g,'');if(!s)return null;if(/^\d+\+\d{1,3}(\.\d+)?$/.test(s)){const[k,r]=s.split('+');return +k*1000+ +r}if(/^\d+[.,]\d+$/.test(s))return Math.round(parseFloat(s.replace(',','.'))*1000);if(/^\d+$/.test(s))return +s;return NaN}
 const fmtEst=m=>m==null||isNaN(m)?'':`${Math.floor(m/1000)}+${String(Math.round(m%1000)).padStart(3,'0')}`;
+function hojaInfo(n){const rs=inHoja(n),h=S.hojas[n]||{};const ms=rs.map(r=>parseEst(r.est)).filter(m=>m!=null&&!isNaN(m));
+return{n,count:rs.length,fecha:h.fecha||(rs[0]&&rs[0].fecha)||today(),ini:h.ini||(ms.length?fmtEst(Math.min(...ms)):''),fin:h.fin||(ms.length?fmtEst(Math.max(...ms)):'')}}
+const fd=f=>f?f.split('-').reverse().join('/'):'';
 
-/* ---- GPS → UTM 16N ---- */
+/* ---------- GPS → UTM 16N ---------- */
 function toUTM(lat,lon){const a=6378137,f=1/298.257223563,k0=0.9996,e2=f*(2-f),ep=e2/(1-e2),l0=-87*Math.PI/180,p=lat*Math.PI/180,l=lon*Math.PI/180,sp=Math.sin(p),cp=Math.cos(p),N=a/Math.sqrt(1-e2*sp*sp),T=Math.tan(p)**2,C=ep*cp*cp,A=cp*(l-l0);
 const M=a*((1-e2/4-3*e2*e2/64-5*e2**3/256)*p-(3*e2/8+3*e2*e2/32+45*e2**3/1024)*Math.sin(2*p)+(15*e2*e2/256+45*e2**3/1024)*Math.sin(4*p)-(35*e2**3/3072)*Math.sin(6*p));
 return{x:k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep)*A**5/120)+500000,y:k0*(M+N*Math.tan(p)*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep)*A**6/720))}}
 let fix=null,xyLocked=false;
-function onFix(p){const c=p.coords,u=toUTM(c.latitude,c.longitude);fix={lat:c.latitude,lon:c.longitude,x:u.x,y:u.y,z:c.altitude,acc:c.accuracy,t:Date.now()};
-const g=$('#gps');g.textContent=`GPS ±${c.accuracy.toFixed(0)} m`;g.className=c.accuracy<=5?'ok':'';
-if(!xyLocked)fillXY(fix)}
+function onFix(p){const c=p.coords,u=toUTM(c.latitude,c.longitude);fix={lat:c.latitude,lon:c.longitude,x:u.x,y:u.y,z:c.altitude,acc:c.accuracy};
+const g=$('#gps');g.textContent=`GPS ±${c.accuracy.toFixed(0)} m`;g.className=c.accuracy<=5?'ok':'';if(!xyLocked)fillXY(fix)}
 function fillXY(f){$('#x').value=f.x.toFixed(2);$('#y').value=f.y.toFixed(2);if(f.z!=null)$('#z').value=Math.round(f.z);$('#xyHint').textContent=`Punto GPS ±${f.acc.toFixed(1)} m`+(f.acc>5?' · precisión mayor a 5 m: espera unos segundos':' · precisión OK')}
 if(navigator.geolocation)navigator.geolocation.watchPosition(onFix,e=>{const g=$('#gps');g.className='bad';g.textContent=e.code===1?'GPS sin permiso':'GPS sin señal';$('#xyHint').textContent=e.code===1?'Activa el permiso de ubicación para esta app, o escribe las coordenadas.':'Sin señal GPS: espera o escribe las coordenadas.'},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
 else $('#gps').textContent='Sin GPS';
 ['#x','#y','#z'].forEach(s=>$(s).addEventListener('input',()=>xyLocked=true));
 
-/* ---- encabezado ---- */
-function hdrSum(){const h=S.hdr;$('#hdrSum').textContent=[h.ruta||h.proyecto||'Toca para llenar',`Hoja ${h.hoja||1}`,h.fecha].filter(Boolean).join(' · ')}
-document.querySelectorAll('[data-h]').forEach(el=>{el.value=S.hdr[el.dataset.h]??'';el.addEventListener('input',()=>{S.hdr[el.dataset.h]=el.value;save();hdrSum()})});
-hdrSum();if(!S.hdr.proyecto)$('#hdrBox').open=true;
+/* ---------- navegación ---------- */
+function show(v){$$('nav.bot button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if(v==='list')renderList();window.scrollTo(0,0)}
+$$('nav.bot button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 
-/* ---- formulario ---- */
+/* ---------- proyecto ---------- */
+const hsub=()=>{$('#hsub').textContent=S.hdr.ruta||S.hdr.proyecto||'Censo al 100% · UTM WGS84 16N'};
+$$('[data-h]').forEach(el=>{el.value=S.hdr[el.dataset.h]??'';el.addEventListener('input',()=>{S.hdr[el.dataset.h]=el.value;save();hsub();clearTimeout(el._t);el._t=setTimeout(touchProj,1500)})});
+$('#bProjOk').onclick=()=>{toast('Información del proyecto guardada');show('reg')};
+hsub();
+
+/* ---------- formulario ---------- */
 let lado='',editing=null,shot=null;
-const setLado=v=>{lado=v;document.querySelectorAll('#lado button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
-document.querySelectorAll('#lado button').forEach(b=>b.onclick=()=>{setLado(b.dataset.v);redraw()});
+const setLado=v=>{lado=v;$$('#lado button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
+$$('#lado button').forEach(b=>b.onclick=()=>{setLado(b.dataset.v);redraw()});
 const setNum=n=>{$('#num').value=n;$('#badge').textContent=n;$('#ftitle').textContent=(editing?'Editando árbol N° ':'Árbol N° ')+n};
 $('#num').oninput=()=>{$('#badge').textContent=$('#num').value;$('#ftitle').textContent=(editing?'Editando árbol N° ':'Árbol N° ')+$('#num').value;redraw()};
 $('#com').addEventListener('input',()=>{const k=Object.keys(SP).find(k=>k.toLowerCase()===$('#com').value.trim().toLowerCase());if(k&&!$('#cie').value)$('#cie').value=SP[k];redraw()});
 $('#est').addEventListener('change',()=>{const m=parseEst($('#est').value);if(m!=null&&!isNaN(m))$('#est').value=fmtEst(m)});
 $('#dap').addEventListener('input',()=>{const d=nv($('#dap').value);$('#dap').classList.toggle('bad',d!=null&&d<10)});
 let rt;['#est','#cie','#dap','#h','#x','#y','#z'].forEach(s=>$(s).addEventListener('input',()=>{clearTimeout(rt);rt=setTimeout(redraw,300)}));
+function hojaBar(){const n=editing?(S.rows.find(r=>r.id===editing)||{}).hoja:hojaActiva();const c=inHoja(n).length;const pos=editing?c:c+1;
+$('#hojaTxt').textContent=editing?`Hoja ${n} · editando`:`Hoja ${n} · árbol ${pos} de ${POR_HOJA}`;$('#hojaMeter').style.width=(Math.min(c,POR_HOJA)/POR_HOJA*100)+'%'}
 
-/* ---- foto con sello ---- */
+/* ---------- foto con sello ---------- */
 $('#bCam').onclick=()=>$('#cam').click();
 $('#cam').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
 try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
 if(!xyLocked&&fix)fillXY(fix);xyLocked=true;
-const lat=fix?fix.lat:null,lon=fix?fix.lon:null;
-shot={bmp,t:new Date(),acc:fix?fix.acc:null,mini:null};$('#phHint').textContent='Cargando minimapa…';
-await redraw();shot.mini=lat!=null?await miniMap(lat,lon):null;if(!shot.mini)shot.mini=offMap();await redraw();
+shot={bmp,t:new Date(),acc:fix?fix.acc:null,lat:fix?fix.lat:null,lon:fix?fix.lon:null,mini:null,fresh:true};$('#phHint').textContent='Cargando minimapa…';
+await redraw();shot.mini=shot.lat!=null?await miniMap(shot.lat,shot.lon):null;if(!shot.mini)shot.mini=offMap();await redraw();
 $('#phHint').textContent=fix?'Foto lista. El sello se actualiza si corriges los datos.':'Sin GPS al tomar la foto: escribe X/Y y el sello se actualiza.';$('#bCam').textContent='Repetir foto'}
 catch(err){toast('No se pudo leer la foto')}};
-
 const TILE=new Map();
-async function tile(z,x,y){const k=`${z}/${x}/${y}`;if(TILE.has(k))return TILE.get(k);
-const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),5000);
+async function tile(z,x,y){const k=`${z}/${x}/${y}`;if(TILE.has(k))return TILE.get(k);const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),5000);
 try{const r=await fetch(`https://tile.openstreetmap.org/${k}.png`,{signal:ctl.signal,mode:'cors'});if(!r.ok)throw 0;const b=await createImageBitmap(await r.blob());TILE.set(k,b);return b}catch(e){return null}finally{clearTimeout(to)}}
-async function miniMap(lat,lon){const z=16,n=2**z,S2=256;const px=(lon+180)/360*n*256,py=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n*256;
-const c=document.createElement('canvas');c.width=c.height=S2;const g=c.getContext('2d');const x0=px-S2/2,y0=py-S2/2;let any=false;
-for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+S2-1)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+S2-1)/256);ty++){const b=await tile(z,tx,ty);if(b){g.drawImage(b,tx*256-x0,ty*256-y0);any=true}}
-if(!any)return null;pin(g,S2);g.fillStyle='rgba(255,255,255,.8)';g.fillRect(0,S2-16,S2,16);g.fillStyle='#000';g.font='11px sans-serif';g.fillText('© OpenStreetMap',4,S2-4);return c}
-function offMap(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#d9e8dc';g.fillRect(0,0,256,256);g.strokeStyle='#9fbfa6';g.lineWidth=1;for(let i=32;i<256;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.moveTo(0,i);g.lineTo(256,i);g.stroke()}
+async function miniMap(lat,lon){const z=16,n=2**z,W=256;const px=(lon+180)/360*n*256,py=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n*256;
+const c=document.createElement('canvas');c.width=c.height=W;const g=c.getContext('2d');const x0=px-W/2,y0=py-W/2;let any=false;
+for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+W-1)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+W-1)/256);ty++){const b=await tile(z,tx,ty);if(b){g.drawImage(b,tx*256-x0,ty*256-y0);any=true}}
+if(!any)return null;pin(g,W);g.fillStyle='rgba(255,255,255,.8)';g.fillRect(0,W-16,W,16);g.fillStyle='#000';g.font='11px sans-serif';g.fillText('© OpenStreetMap',4,W-4);return c}
+function offMap(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#d9e8dc';g.fillRect(0,0,256,256);g.strokeStyle='#9fbfa6';for(let i=32;i<256;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.moveTo(0,i);g.lineTo(256,i);g.stroke()}
 g.fillStyle='#17402f';g.font='bold 22px sans-serif';g.textAlign='center';g.fillText('N',228,30);g.beginPath();g.moveTo(228,36);g.lineTo(220,52);g.lineTo(236,52);g.fill();g.font='13px sans-serif';g.fillText('Mapa sin señal',128,240);pin(g,256);return c}
 function pin(g,s){g.fillStyle='#e0453a';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(s/2,s/2,9,0,7);g.fill();g.stroke()}
-
 const two=n=>String(n).padStart(2,'0');
 const fmtDT=d=>`${two(d.getDate())}/${two(d.getMonth()+1)}/${d.getFullYear()} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`;
 const sep=n=>n==null||n===''?'—':Math.round(+n).toLocaleString('en-US');
@@ -234,88 +281,259 @@ const h=S.hdr,fs=Math.max(14,Math.round(Math.min(W,H)/34)),lh=fs*1.3,pad=Math.ro
 const num=$('#num').value,com=$('#com').value.trim(),cie=$('#cie').value.trim(),dap=$('#dap').value,hh=$('#h').value;
 const src=[[`${h.proyecto||'Proyecto —'}${h.ruta?' · '+h.ruta:''}`,'bold'],
 [`Árbol N° ${num||'—'} · Est. ${$('#est').value||'—'}${lado?' · Lado '+lado:''}`,'bold'],
-[`${com||'—'}${cie?' ('+cie+')':''}${dap?' · DAP\u00a0'+dap+'\u00a0cm':''}${hh?' · H\u00a0'+hh+'\u00a0m':''}`,''],
-[`UTM WGS84 16N · E\u00a0${sep(nv($('#x').value))} · N\u00a0${sep(nv($('#y').value))}${shot.acc!=null?' · ±'+shot.acc.toFixed(0)+'\u00a0m':''}`,'bold'],
+[`${com||'—'}${cie?' ('+cie+')':''}${dap?' · DAP '+dap+' cm':''}${hh?' · H '+hh+' m':''}`,''],
+[`UTM WGS84 16N · E ${sep(nv($('#x').value))} · N ${sep(nv($('#y').value))}${shot.acc!=null?' · ±'+shot.acc.toFixed(0)+' m':''}`,'bold'],
 [`Altitud ${$('#z').value?sep($('#z').value)+' msnm':'—'} · ${[h.munis,h.deptos].filter(Boolean).join(' / ')||'Municipio / Depto —'}`,''],
 [`${fmtDT(shot.t)} · ${h.tecnico||'Técnico —'}${h.colpro?' · COLPROFORH '+h.colpro:''}`,'']];
-const ms0=Math.round(Math.min(W,H)*.3),tx0=ms0+pad,maxW=W-tx0-pad,L=[];
+const ms=Math.round(Math.min(W,H)*.3),tx0=ms+pad,maxW=W-tx0-pad,L=[];
 for(const[t,w]of src){g.font=`${w} ${fs}px system-ui,sans-serif`;let line='';for(const word of t.split(' ')){const tryL=line?line+' '+word:word;if(g.measureText(tryL).width>maxW&&line){L.push([line,w]);line=word}else line=tryL}L.push([line,w])}
-const bandH=Math.max(ms0+pad,Math.round(L.length*lh+pad*2)),ms=ms0;
+const bandH=Math.max(ms+pad,Math.round(L.length*lh+pad*2));
 g.fillStyle='rgba(0,0,0,.62)';g.fillRect(0,H-bandH,W,bandH);
 if(shot.mini)g.drawImage(shot.mini,pad/2,H-bandH+(bandH-ms)/2,ms,ms);
 g.textBaseline='top';L.forEach((l,i)=>{g.font=`${l[1]} ${fs}px system-ui,sans-serif`;g.fillStyle='#fff';g.fillText(l[0],tx0,H-bandH+pad+i*lh)});
 if(num){const bf=Math.round(fs*1.5);g.font=`800 ${bf}px system-ui,sans-serif`;const tw=g.measureText(num).width+bf;g.fillStyle='#1592d1';g.fillRect(pad,pad,tw,bf*1.5);g.fillStyle='#fff';g.fillText(num,pad+bf/2,pad+bf*.25)}
 cv.style.display='block'}
+const toBlob=(cv,t,q)=>new Promise(r=>cv.toBlob(r,t,q));
+function scaled(src,maxS){const k=Math.min(1,maxS/Math.max(src.width,src.height));const c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c}
 
-/* ---- guardar ---- */
+/* ---------- guardar ---------- */
 const fileName=r=>`Arbol_${String(r.num).padStart(3,'0')}_${(r.est||'').replace('+','-')}_${(r.com||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_')}.jpg`;
-function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
 $('#f').onsubmit=async e=>{e.preventDefault();
 const r={num:nv($('#num').value),est:fmtEst(parseEst($('#est').value))||$('#est').value.trim(),lado,com:$('#com').value.trim(),cie:$('#cie').value.trim(),dap:nv($('#dap').value),h:nv($('#h').value),x:nv($('#x').value),y:nv($('#y').value),z:nv($('#z').value),azul:$('#azul').checked,base:$('#base').checked,fauna:$('#fauna').checked,agua:$('#agua').checked,recep:$('#recep').checked,riesgo:$('#riesgo').checked,obs:$('#obs').value.trim()};
 const er=[];if(!r.num)er.push('Falta el N° de árbol.');
-const dup=allRows().find(o=>+o.num===r.num&&o.id!==editing);if(dup)er.push(`El N° ${r.num} ya existe. Usa el ${nextNum()}.`);
+const dup=S.rows.find(o=>+o.num===r.num&&o.id!==editing);if(dup)er.push(`El N° ${r.num} ya existe. Usa el ${nextNum()}.`);
 if(r.dap==null)er.push('Falta el DAP.');else if(r.dap<10)er.push('DAP menor a 10 cm: no entra al censo.');
 if(isNaN(parseEst($('#est').value)))er.push('Estación inválida (ej. 0+070).');
 if(r.x!=null&&r.y!=null&&r.x>1e6&&r.y<1e6)er.push('X y Y parecen intercambiadas.');
 $('#err').innerHTML=er.map(esc).join('<br>');if(er.length)return;
-r.dap=Math.round(r.dap);
-const old=editing?S.rows.find(o=>o.id===editing):null;r.id=old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);r.foto=old?old.foto:'';
-if(shot){await redraw();const blob=await new Promise(res=>$('#prev').toBlob(res,'image/jpeg',.86));r.foto=fileName(r);await putPhoto(r.id,blob);downloadBlob(blob,r.foto)}
-if(old)Object.assign(old,r);else S.rows.push(r);S.rows.sort((a,b)=>a.num-b.num);save();
-toast(`Árbol ${r.num} guardado${shot?' · foto en Descargas':''}`);resetForm();render();window.scrollTo({top:0,behavior:'smooth'})};
+$('#bSave').disabled=true;
+try{r.dap=Math.round(r.dap);
+const old=editing?S.rows.find(o=>o.id===editing):null;
+if(old){r.id=old.id;r.hoja=old.hoja;r.fecha=old.fecha;r.hora=old.hora;r.acc=old.acc;r.foto=old.foto}
+else{const n=hojaActiva();r.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);r.hoja=n;const d=new Date();r.fecha=today();r.hora=`${two(d.getHours())}:${two(d.getMinutes())}`;if(!S.hojas[n])S.hojas[n]={fecha:r.fecha};S.cur=n}
+r.updatedAt=Date.now();r.lat=old?old.lat:null;r.lon=old?old.lon:null;r.ft=old?old.ft:null;r.fv=old?old.fv:null;
+if(shot){await redraw();const cv=$('#prev');const blob=await toBlob(cv,'image/jpeg',.86);r.foto=fileName(r);r.acc=shot.acc;r.fv=Date.now();queuePhoto(r.id,'f');if(shot.fresh){r.lat=shot.lat;r.lon=shot.lon;queuePhoto(r.id,'r')}r.hora=`${two(shot.t.getHours())}:${two(shot.t.getMinutes())}`;
+await put('f:'+r.id,blob);await put('t:'+r.id,await toBlob(scaled(cv,300),'image/jpeg',.75));
+if(shot.fresh){await put('r:'+r.id,await toBlob(scaled(shot.bmp,1920),'image/jpeg',.9));await put('m:'+r.id,await toBlob(shot.mini,'image/png'));r.ft=shot.t.getTime();downloadBlob(blob,r.foto)}}
+else if(old&&old.foto)r.foto=fileName(r);
+if(old)Object.assign(old,r);else S.rows.push(r);S.rows.sort((a,b)=>a.num-b.num);if(!old)S.projAt=Date.now(),S.projDirty=true;markDirty(r.id);kick();
+const wasEdit=!!old;resetForm();
+if(wasEdit){show('list');openDet(r.id);toast(`Árbol ${r.num} actualizado`)}
+else{const c=inHoja(r.hoja).length;
+if(c>=POR_HOJA){S.cur=r.hoja+1;touchProj();hojaBar();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+modal(`<h3>Hoja ${r.hoja} completa</h3><p>Ya tiene ${POR_HOJA} árboles. A partir del árbol N° ${nextNum()} se trabaja en la <b>Hoja ${r.hoja+1}</b>.</p><div class="row"><button class="btn pri" id="mOk">Entendido</button></div>`);$('#mOk').onclick=closeModal}
+else toast(`Árbol ${r.num} guardado en Hoja ${r.hoja} (${c} de ${POR_HOJA})${shot?'':''}`);window.scrollTo({top:0,behavior:'smooth'})}}
+finally{$('#bSave').disabled=false}};
 
-function resetForm(keepCtx=true){editing=null;shot=null;xyLocked=false;$('#prev').style.display='none';$('#bCam').textContent='Tomar foto del árbol';$('#phHint').textContent='La foto sale con sello: N° de árbol, especie, UTM, altitud, fecha, hora y minimapa.';
+function resetForm(){editing=null;shot=null;xyLocked=false;$('#prev').style.display='none';$('#bCam').textContent='Tomar foto del árbol';$('#phHint').textContent='La foto sale con sello: N° de árbol, especie, UTM, altitud, fecha, hora y minimapa.';
 ['com','cie','dap','h','obs'].forEach(k=>$('#'+k).value='');['azul','base','fauna','agua','recep','riesgo'].forEach(k=>$('#'+k).checked=false);$('#err').textContent='';
-if(fix)fillXY(fix);else['x','y','z'].forEach(k=>$('#'+k).value='');$('#bCancel').hidden=$('#bDel').hidden=true;$('#bSave').textContent='Guardar árbol';setNum(nextNum())}
-$('#bCancel').onclick=()=>resetForm();
-$('#bDel').onclick=async()=>{const i=S.rows.findIndex(o=>o.id===editing);if(i<0)return;const r=S.rows[i];if(!confirm(`¿Eliminar el árbol N° ${r.num}? Quedaría un salto en la numeración.`))return;S.rows.splice(i,1);await delPhoto(r.id);save();resetForm();render()};
-async function edit(id){const r=S.rows.find(o=>o.id===id);if(!r)return;resetForm();editing=id;xyLocked=true;
+if(fix)fillXY(fix);else['x','y','z'].forEach(k=>$('#'+k).value='');$('#bCancel').hidden=$('#bDel').hidden=true;$('#bSave').textContent='Guardar árbol';setNum(nextNum());hojaBar();navCount()}
+$('#bCancel').onclick=()=>{const id=editing;resetForm();show('list');if(id)openDet(id)};
+$('#bDel').onclick=()=>{const r=S.rows.find(o=>o.id===editing);if(!r)return;
+modal(`<h3>¿Eliminar el árbol N° ${esc(r.num)}?</h3><p>Se borran sus datos y su foto. Quedaría un salto en la numeración.</p><div class="row"><button class="btn" id="mNo">Cancelar</button><button class="btn dan" id="mYes">Eliminar</button></div>`);
+$('#mNo').onclick=closeModal;$('#mYes').onclick=async()=>{closeModal();S.rows=S.rows.filter(o=>o.id!==r.id);for(const k of['f:','t:','r:','m:',''])await del(k+r.id);S.dels[r.id]=Date.now();S.pq=S.pq.filter(q=>q.id!==r.id);markDirty(r.id);kick();resetForm();show('list');toast(`Árbol ${r.num} eliminado`)}};
+
+async function editTree(id){const r=S.rows.find(o=>o.id===id);if(!r)return;closeDet();show('reg');resetForm();editing=id;xyLocked=true;
 $('#est').value=r.est||'';setLado(r.lado||'');['com','cie','dap','h','x','y','z','obs'].forEach(k=>$('#'+k).value=r[k]??'');['azul','base','fauna','agua','recep','riesgo'].forEach(k=>$('#'+k).checked=!!r[k]);
-setNum(r.num);$('#bCancel').hidden=$('#bDel').hidden=false;$('#bSave').textContent='Guardar cambios';
-const b=await getPhoto(id);if(b){const bmp=await createImageBitmap(b);const cv=$('#prev');cv.width=bmp.width;cv.height=bmp.height;cv.getContext('2d').drawImage(bmp,0,0);cv.style.display='block';$('#phHint').textContent='Foto guardada. Toma otra si quieres reemplazarla.'}
-$('#f').scrollIntoView({behavior:'smooth'})}
+setNum(r.num);$('#bCancel').hidden=$('#bDel').hidden=false;$('#bSave').textContent='Guardar cambios';hojaBar();
+let raw=await get('r:'+id);if(!raw&&r.foto&&CFG.url){raw=await cloudPhoto(id,'r');if(raw)await put('r:'+id,raw)}
+if(raw){const mb=await get('m:'+id);let mini=mb?await createImageBitmap(mb):null;if(!mini&&r.lat!=null)mini=await miniMap(r.lat,r.lon);shot={bmp:await createImageBitmap(raw),t:new Date(r.ft||Date.now()),acc:r.acc,mini:mini||offMap(),fresh:false};await redraw();$('#bCam').textContent='Repetir foto';$('#phHint').textContent='El sello se actualiza con los cambios. Puedes repetir la foto.'}
+else{const b=await getFoto(id);if(b){const bmp=await createImageBitmap(b);const cv=$('#prev');cv.width=bmp.width;cv.height=bmp.height;cv.getContext('2d').drawImage(bmp,0,0);cv.style.display='block';$('#phHint').textContent='Foto guardada. Toma otra si quieres reemplazarla.'}}}
 
-const obsText=r=>[r.azul&&r.base?'Azul+Base':r.azul?'Azul':r.base?'Base':'',r.foto?'Foto OK':'',r.fauna?'Fauna/nido':'',r.agua?'Río/quebrada':'',r.recep?'Receptor sensible':'',r.riesgo?'Riesgo':'',r.obs].filter(Boolean).join('; ');
-const fx=v=>v==null?'':Number(v).toLocaleString('en-US',{maximumFractionDigits:0});
-function render(){$('#cnt').textContent=`Hoja ${S.hdr.hoja||1} · ${S.rows.length} árbol(es). Toca una fila para corregirla.`;
-$('#tbl').innerHTML=S.rows.length?`<table><thead><tr><th>N°</th><th>Est.</th><th>Lado</th><th>Nombre común</th><th>DAP</th><th>H</th><th>X</th><th>Y</th><th>Foto / Obs.</th></tr></thead><tbody>${S.rows.map(r=>`<tr data-id="${esc(r.id)}"><td><b>${esc(r.num)}</b></td><td>${esc(r.est)}</td><td>${esc(r.lado)}</td><td>${esc(r.com)}</td><td class="n">${esc(r.dap)}</td><td class="n">${esc(r.h??'')}</td><td class="n">${fx(r.x)}</td><td class="n">${fx(r.y)}</td><td>${esc(obsText(r))}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Los árboles que guardes aparecen aquí, en el orden del formato.</p>';
-document.querySelectorAll('#tbl tbody tr').forEach(t=>t.onclick=()=>edit(t.dataset.id))}
+/* ---------- lista ---------- */
+const navCount=()=>{$('#navList').textContent=`Árboles (${S.rows.length})`};
+const obsText=r=>[r.azul&&r.base?'Azul+Base':r.azul?'Azul':r.base?'Base':'',r.fauna?'Fauna/nido':'',r.agua?'Río/quebrada':'',r.recep?'Receptor sensible':'',r.riesgo?'Riesgo':'',r.obs].filter(Boolean).join('; ');
+let urls=[];
+async function renderList(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const q=$('#q').value.trim().toLowerCase();
+const hs=hojaNums();$('#listSub').textContent=`${S.rows.length} árbol(es) en ${hs.length} hoja(s). Toca un árbol para ver su ficha.`;
+if(!S.rows.length){$('#list').innerHTML='<p class="empty">Todavía no hay árboles. Regístralos en la pestaña Registrar.</p>';return}
+let html='';
+for(const n of [...hs].reverse()){const hi=hojaInfo(n);let rs=inHoja(n);if(q)rs=rs.filter(r=>String(r.num)===q||(r.com+' '+r.cie).toLowerCase().includes(q));if(!rs.length)continue;
+html+=`<div class="grp"><div><b>Hoja ${n}</b> <span>${hi.count}/${POR_HOJA} · ${esc(fd(hi.fecha))} · Km ${esc(hi.ini||'—')} a ${esc(hi.fin||'—')}</span></div><button class="btn sm" data-hoja="${n}">Editar hoja</button></div>`;
+html+=[...rs].reverse().map(r=>{const t=[];if(!r.foto)t.push('sin foto');if(r.x==null)t.push('sin coordenadas');if(!r.h)t.push('sin H');
+return`<button class="tree" data-id="${esc(r.id)}"><span class="th" id="th-${esc(r.id)}">${r.foto?'':'sin foto'}</span><span><span class="t1"><span class="nb">${esc(r.num)}</span>${esc(r.com)}</span><br><span class="t2">Est. ${esc(r.est||'—')} ${esc(r.lado)} · DAP ${esc(r.dap)} cm${r.h!=null?' · H '+esc(r.h)+' m':''}</span><br>${t.map(x=>`<span class="tag">${x}</span>`).join('')}</span></button>`}).join('')}
+$('#list').innerHTML=html||'<p class="empty">Sin resultados.</p>';
+$$('#list .tree').forEach(b=>b.onclick=()=>openDet(b.dataset.id));
+$$('#list [data-hoja]').forEach(b=>b.onclick=()=>editHoja(+b.dataset.hoja));
+for(const r of S.rows){const el=document.getElementById('th-'+r.id);if(!el||!r.foto)continue;const b=(await get('t:'+r.id))||(await getFoto(r.id));if(!b){el.textContent='bajando foto';continue}if(b){const u=URL.createObjectURL(b);urls.push(u);el.style.backgroundImage=`url("${u}")`}}}
+$('#q').addEventListener('input',renderList);
+function editHoja(n){const hi=hojaInfo(n);
+modal(`<h3>Hoja ${n}</h3><p class="hint">La fecha y las estaciones se toman de los árboles; aquí puedes corregirlas.</p><label>Fecha<input id="hF" type="date" value="${esc(hi.fecha)}"></label><div class="g2"><label>Estación inicial<input id="hI" value="${esc(hi.ini)}"></label><label>Estación final<input id="hE" value="${esc(hi.fin)}"></label></div><div class="row"><button class="btn" id="mNo">Cancelar</button><button class="btn pri" id="mYes">Guardar</button></div>`);
+$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{const f=v=>{const m=parseEst(v);return m!=null&&!isNaN(m)?fmtEst(m):v.trim()};S.hojas[n]={fecha:$('#hF').value,ini:f($('#hI').value),fin:f($('#hE').value)};touchProj();closeModal();renderList()}}
+$('#bNewHoja').onclick=()=>{const n=hojaActiva();const c=inHoja(n).length;if(!c){toast(`La Hoja ${n} todavía está vacía.`);return}
+modal(`<h3>¿Empezar la Hoja ${n+1}?</h3><p>La Hoja ${n} queda con ${c} árbol(es). El siguiente árbol va a la Hoja ${n+1}.</p><div class="row"><button class="btn" id="mNo">Cancelar</button><button class="btn pri" id="mYes">Empezar</button></div>`);
+$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{S.cur=n+1;touchProj();closeModal();hojaBar();toast(`Siguiente árbol en Hoja ${n+1}`)}};
 
-/* ---- formato imprimible ---- */
-async function showFmt(){const h=S.hdr,rows=S.rows,fd=h.fecha?h.fecha.split('-').reverse().join('/'):'____/____/______';
-const pad=Math.max(0,12-rows.length);
-let html=`<div class="bar"><button class="btn pri" id="pPrint">Imprimir / guardar PDF</button><button class="btn" id="pClose">Cerrar</button></div>
-<h3>ANEXO · FORMATO DE HOJA DE CAMPO — INVENTARIO FORESTAL AL 100%</h3><div class="hd">
-<div><b>Proyecto Vial:</b> ${esc(h.proyecto)}</div><div><b>Ruta / Tramo:</b> ${esc(h.ruta)}</div>
-<div><b>Municipio(s):</b> ${esc(h.munis)}</div><div><b>Departamento(s):</b> ${esc(h.deptos)}</div>
-<div><b>Estación Ini./Fin:</b> Km ${esc(h.ini||'______')} a Km ${esc(h.fin||'______')}</div><div><b>Fecha / Hoja N°:</b> ${esc(fd)} | ${esc(h.hoja||'___')} de ${esc(h.de||'___')}</div>
-<div><b>Técnico Forestal:</b> ${esc(h.tecnico)}</div><div><b>COLPROFORH / GPS:</b> N° ${esc(h.colpro||'________')} | UTM WGS84 16N</div></div>
-<table><thead><tr><th>N° Árbol</th><th>Estación (Km)</th><th>Lado (I/D)</th><th>Nombre Común</th><th>DAP (cm)</th><th>Alt. H (m)</th><th>Coord. X (Este UTM)</th><th>Coord. Y (Norte UTM)</th><th>Foto / Observaciones (Marca, fauna, riesgo)</th></tr></thead><tbody>
-${rows.map(r=>`<tr><td style="text-align:center">${esc(r.num)}</td><td style="text-align:center">${esc(r.est)}</td><td style="text-align:center">${esc(r.lado)}</td><td>${esc(r.com)}${r.cie?`<br><i>${esc(r.cie)}</i>`:''}</td><td style="text-align:right">${esc(r.dap)}</td><td style="text-align:right">${r.h!=null?(+r.h).toFixed(1):''}</td><td style="text-align:right">${fx(r.x)}</td><td style="text-align:right">${fx(r.y)}</td><td>${esc(obsText(r))}</td></tr>`).join('')}
-${('<tr>'+'<td></td>'.repeat(9)+'</tr>').repeat(Math.max(1,pad))}</tbody></table>
-<div class="ft">Recordatorio de campo: Límite = Estaca Roja / Anillo Blanco (NO cortar) | Corta = N° Azul/Celeste a 1.30 m + Punto Base | Medir DAP ≥ 10 cm desde lado superior en taludes</div>
-<div class="sg"><span>Técnico Forestal · COLPROFORH ${esc(h.colpro)}</span><span>Auxiliar de medición</span><span>Revisado</span></div>`;
-const ph=[];for(const r of rows){const b=await getPhoto(r.id);if(b)ph.push(`<figure><img src="${URL.createObjectURL(b)}" alt=""><figcaption>Árbol N° ${esc(r.num)} · ${esc(r.com)} · Est. ${esc(r.est)}</figcaption></figure>`)}
-if(ph.length)html+=`<div class="pb"><h3>REGISTRO FOTOGRÁFICO GEORREFERENCIADO · Hoja ${esc(h.hoja||'')}</h3><div class="ph">${ph.join('')}</div></div>`;
-const f=$('#fmt');f.innerHTML=html;f.style.display='block';$('#pPrint').onclick=()=>window.print();$('#pClose').onclick=()=>{f.style.display='none';f.innerHTML=''}}
-$('#bFmt').onclick=showFmt;
+/* ---------- ficha del árbol ---------- */
+let detUrl=null;
+async function openDet(id){const rs=[...S.rows].sort((a,b)=>a.num-b.num);const i=rs.findIndex(r=>r.id===id);const r=rs[i];if(!r)return;
+const prev=rs[i-1],next=rs[i+1];
+const rowsD=[['Hoja',`${r.hoja} (${fd(hojaInfo(r.hoja).fecha)})`],['Estación',r.est],['Lado',r.lado==='I'?'Izquierdo':r.lado==='D'?'Derecho':''],['Nombre común',r.com],['Nombre científico',r.cie],['DAP',r.dap!=null?r.dap+' cm':''],['Altura comercial H',r.h!=null?r.h+' m':''],['Coord. X (Este)',r.x!=null?r.x.toFixed(2):''],['Coord. Y (Norte)',r.y!=null?r.y.toFixed(2):''],['Altitud',r.z!=null?r.z+' msnm':''],['Precisión GPS',r.acc!=null?'±'+r.acc.toFixed(1)+' m':''],['Fecha y hora',`${fd(r.fecha)} ${r.hora||''}`],['Observaciones',obsText(r)],['Archivo de foto',r.foto]];
+$('#detIn').innerHTML=`<div class="row" style="margin:0 0 10px"><button class="btn" id="dBack">← Lista</button><button class="btn pri" id="dEdit">Editar</button></div>
+<div class="top" style="margin-bottom:10px"><span class="badge">${esc(r.num)}</span><h2>${esc(r.com)}<br><i class="hint" style="font-size:15px">${esc(r.cie)}</i></h2></div>
+<div id="dImg">${r.foto?'<img alt="Foto del árbol" id="dPic">':'<p class="empty card">Este árbol no tiene foto.</p>'}</div>
+<div class="card" style="margin-top:12px"><dl>${rowsD.filter(x=>x[1]).map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div>
+<div class="row">${prev?`<button class="btn" id="dPrev">← N° ${esc(prev.num)}</button>`:''}${r.foto?'<button class="btn" id="dShare">Compartir foto</button>':''}${next?`<button class="btn" id="dNext">N° ${esc(next.num)} →</button>`:''}</div>`;
+$('#det').style.display='block';$('#det').scrollTop=0;
+$('#dBack').onclick=closeDet;$('#dEdit').onclick=()=>editTree(r.id);
+if(prev)$('#dPrev').onclick=()=>openDet(prev.id);if(next)$('#dNext').onclick=()=>openDet(next.id);
+if(r.foto){const b=await getFoto(r.id);if(detUrl)URL.revokeObjectURL(detUrl);if(b){detUrl=URL.createObjectURL(b);$('#dPic').src=detUrl;
+$('#dShare').onclick=async()=>{try{const f=new File([b],r.foto,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:r.foto});else downloadBlob(b,r.foto)}catch(e){}}}}}
+function closeDet(){$('#det').style.display='none';renderList()}
 
-/* ---- CSV ---- */
-$('#bCsv').onclick=async()=>{const h=S.hdr;const head=['N° Árbol','Estación (Km)','Lado (I/D)','Nombre común','Nombre científico','DAP (cm)','Alt. H (m)','Coord. X (Este UTM)','Coord. Y (Norte UTM)','Altitud (m)','Foto','Foto / Observaciones'];
-const cell=v=>{v=v==null?'':String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-const meta=[['Proyecto vial',h.proyecto],['Ruta / Tramo',h.ruta],['Municipio(s)',h.munis],['Departamento(s)',h.deptos],['Estación Ini./Fin',`${h.ini||''} a ${h.fin||''}`],['Fecha / Hoja N°',`${h.fecha||''} | ${h.hoja||''} de ${h.de||''}`],['Técnico forestal',h.tecnico],['COLPROFORH / GPS',`${h.colpro||''} | UTM WGS84 16N`],[]];
-const csv='﻿'+[...meta,head,...S.rows.map(r=>[r.num,r.est,r.lado,r.com,r.cie,r.dap,r.h,r.x,r.y,r.z,r.foto,obsText(r)])].map(r=>r.map(cell).join(',')).join('\r\n');
-const name=`Hoja_${h.hoja||1}_${(h.ruta||h.proyecto||'inventario').replace(/[^\w]+/g,'_').slice(0,30)}.csv`;const blob=new Blob([csv],{type:'text/csv'});
-try{const file=new File([blob],name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e.name==='AbortError')return}
-downloadBlob(blob,name)};
+/* ---------- Excel (.xlsx) + fotos en .zip ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+const enc=new TextEncoder();
+function zip(files){const parts=[],cen=[];let off=0;const d=new Date();const dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+for(const f of files){const name=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data,crc=crc32(data);
+const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+parts.push(h,name,data);
+const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+cen.push(c,name);off+=30+name.length+data.length}
+const cs=cen.reduce((s,x)=>s+x.byteLength,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+return new Blob([...parts,...cen,e],{type:'application/zip'})}
+const xe=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+// estilos: 0 normal,1 negrita,2 encabezado tabla,3 texto con borde,4 centrado con borde,5 coord,6 enlace,7 título,8 volumen,9 recordatorio,10 altura,11 etiqueta encabezado,12 firma
+const STYLES=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="3"><numFmt numFmtId="164" formatCode="0.0000"/><numFmt numFmtId="165" formatCode="#,##0.00"/><numFmt numFmtId="166" formatCode="0.0"/></numFmts><fonts count="6"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><b/><sz val="9"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><u/><sz val="10"/><color rgb="FF0563C1"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><i/><sz val="8"/><name val="Arial"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF17402F"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEF5F1"/></patternFill></fill></fills><borders count="3"><border/><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border><border><top style="thin"/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>
+<xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="0" fontId="4" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>
+<xf numFmtId="0" fontId="5" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+<xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>
+<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="2" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>
+</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+function sheetXml(cells,{cols,merges=[],links=[],heights={},freeze}){const byRow={};for(const c of cells)(byRow[c.r]=byRow[c.r]||[]).push(c);
+const rows=Object.keys(byRow).map(Number).sort((a,b)=>a-b).map(r=>`<row r="${r}"${heights[r]?` ht="${heights[r]}" customHeight="1"`:''}>`+byRow[r].sort((a,b)=>a.c-b.c).map(c=>{const ref=col(c.c)+r,s=c.s?` s="${c.s}"`:'';if(c.v==null||c.v==='')return`<c r="${ref}"${s}/>`;if(typeof c.v==='number')return`<c r="${ref}"${s}><v>${c.v}</v></c>`;return`<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${xe(c.v)}</t></is></c>`}).join('')+'</row>').join('');
+return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0">${freeze?`<pane ySplit="${freeze-1}" topLeftCell="A${freeze}" activePane="bottomLeft" state="frozen"/>`:''}</sheetView></sheetViews><cols>${cols.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows}</sheetData>${merges.length?`<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:''}${links.length?`<hyperlinks>${links.map((l,i)=>l.loc?`<hyperlink ref="${l.ref}" location="${xe(l.loc)}" display="${xe(l.text)}"/>`:`<hyperlink ref="${l.ref}" r:id="rL${i+1}"/>`).join('')}</hyperlinks>`:''}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="0"/></worksheet>`}
+function relsXml(links){const ext=links.map((l,i)=>l.loc?'':`<Relationship Id="rL${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xe(l.target)}" TargetMode="External"/>`).join('');return ext?`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${ext}</Relationships>`:null}
 
-/* ---- terminar hoja ---- */
-$('#bNew').onclick=()=>{if(!S.rows.length){toast('Esta hoja no tiene árboles todavía.');return}
-if(!confirm(`¿Terminar la hoja ${S.hdr.hoja||1}? Antes guarda el PDF del formato y el Excel. La numeración sigue en el ${nextNum()}.`))return;
-S.arch.push({hdr:{...S.hdr},rows:S.rows});S.rows=[];S.hdr.hoja=(+S.hdr.hoja||1)+1;S.hdr.fecha=today();S.hdr.ini=S.hdr.fin||'';S.hdr.fin='';save();
-document.querySelectorAll('[data-h]').forEach(el=>el.value=S.hdr[el.dataset.h]??'');hdrSum();resetForm();render();$('#hdrBox').open=true;toast('Hoja nueva lista. Revisa la estación final.')};
+const V=(d,h)=>d&&h?d*d*0.00007854*h*0.5:null;
+function buildBook(){const h=S.hdr,hs=hojaNums(),tot=hs.length,sheets=[];
+// Hoja de información
+{const c=[],links=[];const P=(r,cc,v,s)=>c.push({r,c:cc,v,s});
+P(1,0,'INVENTARIO FORESTAL AL 100% · INFORMACIÓN DEL PROYECTO',7);for(let i=1;i<6;i++)P(1,i,'',7);
+const info=[['Proyecto Vial',h.proyecto],['Ruta / Tramo',h.ruta],['Municipio(s)',h.munis],['Departamento(s)',h.deptos],['Técnico Forestal',h.tecnico],['N° COLPROFORH',h.colpro],['Sistema de coordenadas','UTM WGS84 Zona 16N'],['Total de árboles',S.rows.length],['Total de hojas',tot],['Fecha de exportación',fd(today())]];
+info.forEach((x,i)=>{P(3+i,0,x[0],11);P(3+i,1,x[1],3);for(let k=2;k<6;k++)P(3+i,k,'',3)});
+const r0=3+info.length+1;['Hoja','Fecha','Estación inicial','Estación final','N° árboles','Volumen (m³)'].forEach((t,i)=>P(r0,i,t,2));
+hs.forEach((n,i)=>{const hi=hojaInfo(n),r=r0+1+i;P(r,0,`Hoja ${n}`,6);links.push({ref:'A'+r,loc:`'Hoja ${n}'!A1`,text:`Hoja ${n}`});P(r,1,fd(hi.fecha),4);P(r,2,hi.ini,4);P(r,3,hi.fin,4);P(r,4,hi.count,4);P(r,5,+inHoja(n).reduce((s,t)=>s+(V(t.dap,t.h)||0),0).toFixed(4),8)});
+sheets.push({name:'Proyecto',xml:sheetXml(c,{cols:[24,34,16,16,12,14],merges:['A1:F1',...info.map((x,i)=>`B${3+i}:F${3+i}`)],links,heights:{1:24}}),rels:relsXml(links)})}
+// Hojas de campo
+for(const n of hs){const hi=hojaInfo(n),rs=inHoja(n).sort((a,b)=>a.num-b.num),c=[],links=[];const P=(r,cc,v,s)=>c.push({r,c:cc,v,s});const NC=14;
+P(1,0,'ANEXO · FORMATO DE HOJA DE CAMPO — INVENTARIO FORESTAL AL 100%',7);for(let i=1;i<NC;i++)P(1,i,'',7);
+const hb=[['Proyecto Vial:',h.proyecto,'Ruta / Tramo:',h.ruta],['Municipio(s):',h.munis,'Departamento(s):',h.deptos],['Estación Ini./Fin:',`Km ${hi.ini||'______'} a Km ${hi.fin||'______'}`,'Fecha / Hoja N°:',`${fd(hi.fecha)} | ${n} de ${tot}`],['Técnico Forestal:',h.tecnico,'COLPROFORH / GPS:',`N° ${h.colpro||'________'} | UTM WGS84 16N`]];
+const merges=['A1:N1'];
+hb.forEach((x,i)=>{const r=2+i;P(r,0,x[0],11);P(r,1,'',11);P(r,2,x[1],3);for(let k=3;k<6;k++)P(r,k,'',3);P(r,6,x[2],11);P(r,7,'',11);P(r,8,x[3],3);for(let k=9;k<NC;k++)P(r,k,'',3);merges.push(`A${r}:B${r}`,`C${r}:F${r}`,`G${r}:H${r}`,`I${r}:N${r}`)});
+const H=['N° Árbol','Estación (Km)','Lado (I/D)','Nombre Común','DAP (cm)','Alt. H (m)','Coord. X (Este UTM)','Coord. Y (Norte UTM)','Foto','Observaciones (Marca, fauna, riesgo)','Nombre Científico','Altitud (msnm)','Hora','Volumen (m³)'];
+const TH=7;H.forEach((t,i)=>P(TH,i,t,2));
+for(let i=0;i<POR_HOJA;i++){const r=TH+1+i,t=rs[i];
+if(!t){for(let k=0;k<NC;k++)P(r,k,'',3);continue}
+P(r,0,t.num,4);P(r,1,t.est,4);P(r,2,t.lado,4);P(r,3,t.com,3);P(r,4,t.dap,4);P(r,5,t.h,10);P(r,6,t.x,5);P(r,7,t.y,5);
+if(t.foto){P(r,8,'Ver foto',6);links.push({ref:'I'+r,target:'fotos/'+t.foto})}else P(r,8,'Sin foto',4);
+P(r,9,obsText(t),3);P(r,10,t.cie,3);P(r,11,t.z,4);P(r,12,t.hora,4);const v=V(t.dap,t.h);P(r,13,v==null?'':+v.toFixed(4),8)}
+const TR=TH+POR_HOJA+1;P(TR,0,`Total hoja: ${rs.length} árbol(es)`,11);for(let k=1;k<13;k++)P(TR,k,'',11);merges.push(`A${TR}:M${TR}`);P(TR,13,+rs.reduce((s,t)=>s+(V(t.dap,t.h)||0),0).toFixed(4),8);
+const RR=TR+1;P(RR,0,'Recordatorio de campo: Límite = Estaca Roja / Anillo Blanco (NO cortar) | Corta = N° Azul/Celeste a 1.30 m + Punto Base | Medir DAP ≥ 10 cm desde lado superior en taludes',9);for(let k=1;k<NC;k++)P(RR,k,'',9);merges.push(`A${RR}:N${RR}`);
+const FR=RR+4;P(FR,0,`Técnico Forestal · COLPROFORH ${h.colpro||''}`,12);for(let k=1;k<4;k++)P(FR,k,'',12);P(FR,5,'Auxiliar de medición',12);for(let k=6;k<9;k++)P(FR,k,'',12);P(FR,10,'Revisado',12);for(let k=11;k<NC;k++)P(FR,k,'',12);merges.push(`A${FR}:D${FR}`,`F${FR}:I${FR}`,`K${FR}:N${FR}`);
+sheets.push({name:`Hoja ${n}`,xml:sheetXml(c,{cols:[8,11,8,18,8,8,13,13,10,32,22,10,8,11],merges,links,heights:{1:24,[TH]:30,[RR]:26},freeze:TH+1}),rels:relsXml(links)})}
+const files=[];
+files.push({name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`});
+files.push({name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`});
+files.push({name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xe(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`});
+files.push({name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`});
+files.push({name:'xl/styles.xml',data:STYLES});
+sheets.forEach((s,i)=>{files.push({name:`xl/worksheets/sheet${i+1}.xml`,data:s.xml});if(s.rels)files.push({name:`xl/worksheets/_rels/sheet${i+1}.xml.rels`,data:s.rels})});
+return zip(files)}
+$('#bXls').onclick=async()=>{if(!S.rows.length){toast('No hay árboles para exportar.');return}
+const b=$('#bXls');b.disabled=true;b.textContent='Preparando…';
+try{const base=('Inventario_forestal_'+(S.hdr.ruta||S.hdr.proyecto||'')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_').replace(/_+$/,'').slice(0,50);
+const xlsx=new Uint8Array(await buildBook().arrayBuffer());const files=[{name:base+'.xlsx',data:xlsx}];
+for(const r of S.rows){if(!r.foto)continue;const f=await getFoto(r.id);if(f)files.push({name:'fotos/'+r.foto,data:new Uint8Array(await f.arrayBuffer())})}
+files.push({name:'LEEME.txt',data:'Descomprime esta carpeta completa y abre el archivo .xlsx.\r\nLos enlaces "Ver foto" abren las imágenes de la carpeta "fotos", que debe quedar junto al Excel.\r\n'});
+const out=zip(files),name=base+'_'+today()+'.zip';
+try{const file=new File([out],name,{type:'application/zip'});if(navigator.canShare&&navigator.canShare({files:[file]})){modal(`<h3>Excel listo</h3><p>${S.rows.length} árboles · ${files.length-2} fotos · ${(out.size/1048576).toFixed(1)} MB</p><div class="row"><button class="btn pri" id="mDl">Guardar en el teléfono</button><button class="btn" id="mSh">Compartir</button></div>`);$('#mDl').onclick=()=>{closeModal();downloadBlob(out,name);toast('Guardado en Descargas')};$('#mSh').onclick=async()=>{closeModal();try{await navigator.share({files:[file],title:name})}catch(e){}};return}}catch(e){}
+downloadBlob(out,name);toast('Excel guardado en Descargas')}
+catch(e){toast('No se pudo generar el Excel')}finally{b.disabled=false;b.textContent='Exportar Excel'}};
 
-setLado('');resetForm();render();
+
+/* ---------- sincronización con Google ---------- */
+const CK='hojaCampoSync.v1';let CFG={};try{CFG=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(CK,JSON.stringify(CFG))}catch(e){}};
+async function api(a,params={},body){const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),body&&body.b64?120000:45000);
+try{let r;if(body)r=await fetch(CFG.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,a,k:CFG.key}),signal:ctl.signal,redirect:'follow'});
+else r=await fetch(CFG.url+'?'+new URLSearchParams({...params,a,k:CFG.key}),{signal:ctl.signal,redirect:'follow'});
+const j=await r.json();if(j.error==='clave')throw new Error('clave');return j}finally{clearTimeout(to)}}
+const b64of=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
+const blobOf=b64=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:'image/jpeg'})};
+async function cloudPhoto(id,t){try{if(!navigator.onLine)return null;const j=await api('foto',{id,t});return j.ok?blobOf(j.b64):null}catch(e){return null}}
+async function thumbOf(b){const bmp=await createImageBitmap(b);return toBlob(scaled(bmp,300),'image/jpeg',.75)}
+function cloudStatus(t){const p=S.dirty.length+S.pq.length,n=S.need.length;
+const txt=!CFG.url?'Nube: no conectada':t||(p?`Nube: ${p} pendiente(s)`:n?`Nube: bajando ${n} foto(s)`:'Nube: al día ✓');$('#cloud').textContent=txt;
+$('#cloudOff').hidden=!!CFG.url;$('#cloudOn').hidden=!CFG.url;
+if(CFG.url){$('#cloudTxt').textContent=`${txt.replace('Nube: ','Estado: ')}${CFG.last?' · última sincronización '+new Date(CFG.last).toLocaleString('es-HN',{dateStyle:'short',timeStyle:'short'}):''}`;if(CFG.sheet){$('#aSheet').href=CFG.sheet;$('#aSheet').hidden=false}}}
+let syncing=false,again=false;
+async function sync(){if(!CFG.url)return cloudStatus();if(syncing){again=true;return}if(!navigator.onLine)return cloudStatus('Nube: sin señal, guardado en el celular');
+syncing=true;cloudStatus('Nube: sincronizando…');let changed=false;
+try{
+ // 1. subir datos
+ const ids=[...S.dirty];if(ids.length||S.projDirty){const rows=ids.map(id=>S.dels[id]?{id,del:true,updatedAt:S.dels[id]}:S.rows.find(r=>r.id===id)).filter(Boolean);
+  const sent=Object.fromEntries(rows.map(r=>[r.id,r.updatedAt]));const pd=S.projDirty,pa=S.projAt;
+  const j=await api('push',{},{rows,proj:pd?{hdr:S.hdr,hojas:S.hojas,cur:S.cur,updatedAt:pa}:null});if(!j.ok)throw new Error(j.error);
+  S.dirty=S.dirty.filter(id=>{const r=S.rows.find(o=>o.id===id);const u=r?r.updatedAt:S.dels[id];return u!==sent[id]});if(pd&&S.projAt===pa)S.projDirty=false;save()}
+ // 2. subir fotos
+ while(S.pq.length){const it=S.pq[0];const r=S.rows.find(o=>o.id===it.id);const b=r?await get((it.t==='r'?'r:':'f:')+it.id):null;
+  if(b){cloudStatus(`Nube: subiendo foto del árbol ${r.num}…`);const j=await api('foto',{},{id:it.id,t:it.t,name:(it.t==='r'?'original_':'')+r.foto,b64:await b64of(b)});if(!j.ok)throw new Error(j.error||'foto')}
+  S.pq.shift();save()}
+ // 3. bajar cambios
+ const j=await api('pull',{since:CFG.pull||0});if(!j.ok)throw new Error(j.error);
+ for(const rr of j.rows){if(S.dirty.includes(rr.id))continue;const i=S.rows.findIndex(o=>o.id===rr.id);const loc=S.rows[i];
+  if(rr.del){if(loc&&(loc.updatedAt||0)<=rr.updatedAt){S.rows.splice(i,1);for(const k of['f:','t:','r:','m:',''])await del(k+rr.id);changed=true}S.dels[rr.id]=rr.updatedAt;continue}
+  if(!loc||(rr.updatedAt||0)>(loc.updatedAt||0)){if(rr.foto&&(!loc||loc.fv!==rr.fv)&&!S.need.includes(rr.id)){S.need.push(rr.id);await del('r:'+rr.id);await del('m:'+rr.id)}
+   if(loc)S.rows[i]=rr;else S.rows.push(rr);changed=true}}
+ if(j.proj&&!S.projDirty&&(j.proj.updatedAt||0)>S.projAt){S.hdr=j.proj.hdr||{};S.hojas=j.proj.hojas||{};S.cur=j.proj.cur||1;S.projAt=j.proj.updatedAt;changed=true;$$('[data-h]').forEach(el=>el.value=S.hdr[el.dataset.h]??'');hsub()}
+ S.rows.sort((a,b)=>a.num-b.num);const mx=Math.max(1,...S.rows.map(r=>r.hoja||1));if((S.cur||1)<mx)S.cur=mx;
+ CFG.pull=j.now-60000;CFG.sheet=j.sheet;CFG.last=Date.now();saveCfg();save();
+ if(changed){hojaBar();navCount();if(!editing&&!shot&&!$('#com').value)setNum(nextNum())}if(changed&&$('#v-list').classList.contains('on'))renderList();
+ // 4. bajar fotos de otros celulares
+ while(S.need.length&&navigator.onLine){const id=S.need[0];const r=S.rows.find(o=>o.id===id);
+  if(r){cloudStatus(`Nube: bajando foto del árbol ${r.num}…`);const b=await cloudPhoto(id,'f');if(!b)break;await put('f:'+id,b);await put('t:'+id,await thumbOf(b));if($('#v-list').classList.contains('on'))renderList()}
+  S.need.shift();save()}
+ cloudStatus()}
+catch(e){cloudStatus(e.message==='clave'?'Nube: clave incorrecta':'Nube: sin conexión, se reintentará')}
+finally{syncing=false;if(again){again=false;setTimeout(sync,500)}}}
+let kt;kick=()=>{cloudStatus();clearTimeout(kt);kt=setTimeout(sync,800)};
+addEventListener('online',()=>sync());setInterval(()=>{if(S.dirty.length||S.pq.length||S.need.length)sync()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+async function connect(url,key){CFG={url:url.trim(),key:key.trim(),pull:0};
+cloudStatus('Nube: conectando…');try{const j=await api('ping');if(!j.ok)throw new Error(j.error)}catch(e){CFG={};saveCfg();cloudStatus();toast(e.message==='clave'?'La clave no coincide con la del script.':'No se pudo conectar. Revisa la URL y que tengas señal.');return false}
+saveCfg();
+// subir lo que ya hay en este celular
+for(const r of S.rows){if(!r.updatedAt)r.updatedAt=Date.now();markDirty(r.id);if(r.foto){queuePhoto(r.id,'f');if(await get('r:'+r.id))queuePhoto(r.id,'r')}}
+if(S.hdr.proyecto||S.rows.length){S.projAt=S.projAt||Date.now();S.projDirty=true}save();
+toast('Conectado a tu Google Drive');await sync();return true}
+$('#bConnect').onclick=()=>{const u=$('#cUrl').value,k=$('#cKey').value;if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u.trim())){toast('Pega la URL del script (https://script.google.com/…/exec).');return}if(!k.trim()){toast('Escribe la clave.');return}connect(u,k)};
+$('#bSync').onclick=()=>sync();
+$('#bDisc').onclick=()=>{modal(`<h3>¿Desconectar de Google?</h3><p>Los datos de este celular se quedan. Lo que ya está en Drive no se borra.</p><div class="row"><button class="btn" id="mNo">Cancelar</button><button class="btn dan" id="mYes">Desconectar</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();CFG={};saveCfg();cloudStatus()}};
+$('#bLink').onclick=async()=>{const link=location.origin+location.pathname+'#nube='+btoa(unescape(encodeURIComponent(JSON.stringify({u:CFG.url,k:CFG.key}))));
+try{if(navigator.share){await navigator.share({title:'Hoja de campo forestal',text:'Abre este enlace en el otro celular para seguir el inventario:',url:link});return}}catch(e){if(e.name==='AbortError')return}
+try{await navigator.clipboard.writeText(link);toast('Enlace copiado. Envíatelo por WhatsApp y ábrelo en el otro celular.')}catch(e){modal(`<h3>Enlace para otro celular</h3><textarea style="min-height:120px">${esc(link)}</textarea><div class="row"><button class="btn pri" id="mOk">Cerrar</button></div>`);$('#mOk').onclick=closeModal}};
+async function fromLink(){const m=location.hash.match(/nube=([^&]+)/);if(!m)return;history.replaceState(null,'',location.pathname);
+try{const c=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(CFG.url===c.u){sync();return}
+modal(`<h3>Conectar este celular</h3><p>Se descargarán el proyecto, los árboles y las fotos guardados en Google Drive para seguir trabajando aquí.</p><div class="row"><button class="btn" id="mNo">Cancelar</button><button class="btn pri" id="mYes">Conectar y descargar</button></div>`);
+$('#mNo').onclick=closeModal;$('#mYes').onclick=async()=>{closeModal();if(await connect(c.u,c.k)){show('list')}}}catch(e){toast('El enlace no es válido.')}}
+
+/* ---------- inicio ---------- */
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+setLado('');resetForm();
+cloudStatus();if(!S.hdr.proyecto&&!location.hash.includes('nube='))show('proj');fromLink();if(CFG.url)sync();
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
