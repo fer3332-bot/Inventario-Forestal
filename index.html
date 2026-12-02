@@ -91,12 +91,14 @@ nav.bot button[aria-selected=true]{color:var(--forest);border-top-color:var(--fo
     </div>
     <div class="g2">
       <label>Nombre común<input id="com" list="sp" required></label>
-      <label>Nombre científico<input id="cie" style="font-style:italic"></label>
+      <label>Nombre científico<input id="cie" list="spc" style="font-style:italic"></label>
     </div>
-    <div class="g2">
+    <div class="g3">
+      <label>Perímetro (cm)<input id="per" type="number" inputmode="decimal" step="0.1" min="0" placeholder="opcional"></label>
       <label>DAP (cm) · ≥ 10<input id="dap" type="number" inputmode="numeric" step="1" required></label>
       <label>Alt. H (m)<input id="h" type="number" inputmode="decimal" step="0.1"></label>
     </div>
+    <div class="hint" id="perHint" style="margin-top:6px">Si mides el perímetro a 1.30 m, el DAP se calcula solo: DAP = perímetro ÷ π.</div>
     <div class="g3">
       <label>Coord. X (Este)<input id="x" type="number" inputmode="decimal" step="0.01"></label>
       <label>Coord. Y (Norte)<input id="y" type="number" inputmode="decimal" step="0.01"></label>
@@ -171,7 +173,7 @@ nav.bot button[aria-selected=true]{color:var(--forest);border-top-color:var(--fo
 <div id="modal"><div class="box" id="mBox"></div></div>
 <div id="toast"></div>
 <nav class="bot"><button data-v="reg" aria-selected="true">Registrar</button><button data-v="list" aria-selected="false" id="navList">Árboles</button><button data-v="proj" aria-selected="false">Proyecto</button></nav>
-<datalist id="sp"></datalist>
+<datalist id="sp"></datalist><datalist id="spc"></datalist>
 
 <script>
 {
@@ -180,8 +182,9 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const nv=v=>v===''||v==null||isNaN(+v)?null:+v;
 const POR_HOJA=20;
-const SP={'Guanacaste':'Enterolobium cyclocarpum','Madreado':'Gliricidia sepium','Cortez':'Tabebuia chrysantha','Guásimo':'Guazuma ulmifolia','Caulote':'Guazuma ulmifolia','Ceiba':'Ceiba pentandra','Caoba':'Swietenia macrophylla','Cedro':'Cedrela odorata','Ciruelo':'Spondias sp.','Jobo':'Spondias sp.','Acacia':'Cassia siamea','Acacia roja':'Delonix regia','Amate':'Ficus sp.'};
-$('#sp').innerHTML=Object.keys(SP).map(k=>`<option value="${k}">`).join('');
+const SP={'Guanacaste':'Enterolobium cyclocarpum','Madreado':'Gliricidia sepium','Cortez':'Tabebuia chrysantha','Guásimo':'Guazuma ulmifolia','Caulote':'Guazuma ulmifolia','Ceiba':'Ceiba pentandra','Caoba':'Swietenia macrophylla','Cedro':'Cedrela odorata','Ciruelo':'Spondias sp.','Jobo':'Spondias sp.','Acacia':'Cassia siamea','Acacia roja':'Delonix regia','Amate':'Ficus sp.','Roble':'Quercus sp.','Encino':'Quercus sp.','Roble sabanero':'Tabebuia rosea','Macuelizo':'Tabebuia rosea'};
+const CIE=[...new Set([...Object.values(SP),'Quercus oleoides','Quercus sapotifolia','Quercus peduncularis','Quercus segoviensis','Quercus elliptica','Quercus purulhana'])].sort();
+$('#sp').innerHTML=Object.keys(SP).map(k=>`<option value="${k}">`).join('');$('#spc').innerHTML=CIE.map(k=>`<option value="${k}">`).join('');
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)};
 function modal(html){$('#mBox').innerHTML=html;$('#modal').style.display='flex'}
 const closeModal=()=>$('#modal').style.display='none';
@@ -249,7 +252,11 @@ const setNum=n=>{$('#num').value=n;$('#badge').textContent=n;$('#ftitle').textCo
 $('#num').oninput=()=>{$('#badge').textContent=$('#num').value;$('#ftitle').textContent=(editing?'Editando árbol N° ':'Árbol N° ')+$('#num').value;redraw()};
 $('#com').addEventListener('input',()=>{const k=Object.keys(SP).find(k=>k.toLowerCase()===$('#com').value.trim().toLowerCase());if(k&&!$('#cie').value)$('#cie').value=SP[k];redraw()});
 $('#est').addEventListener('change',()=>{const m=parseEst($('#est').value);if(m!=null&&!isNaN(m))$('#est').value=fmtEst(m)});
-$('#dap').addEventListener('input',()=>{const d=nv($('#dap').value);$('#dap').classList.toggle('bad',d!=null&&d<10)});
+const dapBad=()=>{const d=nv($('#dap').value);$('#dap').classList.toggle('bad',d!=null&&d<10)};
+const perHint=()=>{const p=nv($('#per').value);$('#perHint').textContent=p?`DAP = ${p} ÷ π = ${(p/Math.PI).toFixed(1)} cm → se registra ${Math.round(p/Math.PI)} cm`:'Si mides el perímetro a 1.30 m, el DAP se calcula solo: DAP = perímetro ÷ π.'};
+$('#per').addEventListener('input',()=>{const p=nv($('#per').value);if(p)$('#dap').value=Math.round(p/Math.PI);perHint();dapBad();clearTimeout(rt);rt=setTimeout(redraw,300)});
+$('#dap').addEventListener('input',()=>{if($('#per').value){$('#per').value='';perHint()}dapBad()});
+$('#dap').addEventListener('change',()=>{const d=nv($('#dap').value);if(d!=null){$('#dap').value=Math.round(d);dapBad();redraw()}});
 let rt;['#est','#cie','#dap','#h','#x','#y','#z'].forEach(s=>$(s).addEventListener('input',()=>{clearTimeout(rt);rt=setTimeout(redraw,300)}));
 function hojaBar(){const n=editing?(S.rows.find(r=>r.id===editing)||{}).hoja:hojaActiva();const c=inHoja(n).length;const pos=editing?c:c+1;
 $('#hojaTxt').textContent=editing?`Hoja ${n} · editando`:`Hoja ${n} · árbol ${pos} de ${POR_HOJA}`;$('#hojaMeter').style.width=(Math.min(c,POR_HOJA)/POR_HOJA*100)+'%'}
@@ -281,7 +288,7 @@ const h=S.hdr,fs=Math.max(14,Math.round(Math.min(W,H)/34)),lh=fs*1.3,pad=Math.ro
 const num=$('#num').value,com=$('#com').value.trim(),cie=$('#cie').value.trim(),dap=$('#dap').value,hh=$('#h').value;
 const src=[[`${h.proyecto||'Proyecto —'}${h.ruta?' · '+h.ruta:''}`,'bold'],
 [`Árbol N° ${num||'—'} · Est. ${$('#est').value||'—'}${lado?' · Lado '+lado:''}`,'bold'],
-[`${com||'—'}${cie?' ('+cie+')':''}${dap?' · DAP '+dap+' cm':''}${hh?' · H '+hh+' m':''}`,''],
+[`${com||'—'}${cie?' ('+cie+')':''}${dap?' · DAP '+dap+' cm':''}${$('#per').value?' (P '+$('#per').value+' cm)':''}${hh?' · H '+hh+' m':''}`,''],
 [`UTM WGS84 16N · E ${sep(nv($('#x').value))} · N ${sep(nv($('#y').value))}${shot.acc!=null?' · ±'+shot.acc.toFixed(0)+' m':''}`,'bold'],
 [`Altitud ${$('#z').value?sep($('#z').value)+' msnm':'—'} · ${[h.munis,h.deptos].filter(Boolean).join(' / ')||'Municipio / Depto —'}`,''],
 [`${fmtDT(shot.t)} · ${h.tecnico||'Técnico —'}${h.colpro?' · COLPROFORH '+h.colpro:''}`,'']];
@@ -300,7 +307,7 @@ function scaled(src,maxS){const k=Math.min(1,maxS/Math.max(src.width,src.height)
 const fileName=r=>`Arbol_${String(r.num).padStart(3,'0')}_${(r.est||'').replace('+','-')}_${(r.com||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_')}.jpg`;
 function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
 $('#f').onsubmit=async e=>{e.preventDefault();
-const r={num:nv($('#num').value),est:fmtEst(parseEst($('#est').value))||$('#est').value.trim(),lado,com:$('#com').value.trim(),cie:$('#cie').value.trim(),dap:nv($('#dap').value),h:nv($('#h').value),x:nv($('#x').value),y:nv($('#y').value),z:nv($('#z').value),azul:$('#azul').checked,base:$('#base').checked,fauna:$('#fauna').checked,agua:$('#agua').checked,recep:$('#recep').checked,riesgo:$('#riesgo').checked,obs:$('#obs').value.trim()};
+const r={num:nv($('#num').value),est:fmtEst(parseEst($('#est').value))||$('#est').value.trim(),lado,com:$('#com').value.trim(),cie:$('#cie').value.trim(),dap:nv($('#dap').value)==null?null:Math.round(nv($('#dap').value)),per:nv($('#per').value),h:nv($('#h').value),x:nv($('#x').value),y:nv($('#y').value),z:nv($('#z').value),azul:$('#azul').checked,base:$('#base').checked,fauna:$('#fauna').checked,agua:$('#agua').checked,recep:$('#recep').checked,riesgo:$('#riesgo').checked,obs:$('#obs').value.trim()};
 const er=[];if(!r.num)er.push('Falta el N° de árbol.');
 const dup=S.rows.find(o=>+o.num===r.num&&o.id!==editing);if(dup)er.push(`El N° ${r.num} ya existe. Usa el ${nextNum()}.`);
 if(r.dap==null)er.push('Falta el DAP.');else if(r.dap<10)er.push('DAP menor a 10 cm: no entra al censo.');
@@ -315,7 +322,7 @@ else{const n=hojaActiva();r.id=Date.now().toString(36)+Math.random().toString(36
 r.updatedAt=Date.now();r.lat=old?old.lat:null;r.lon=old?old.lon:null;r.ft=old?old.ft:null;r.fv=old?old.fv:null;
 if(shot){await redraw();const cv=$('#prev');const blob=await toBlob(cv,'image/jpeg',.86);r.foto=fileName(r);r.acc=shot.acc;r.fv=Date.now();queuePhoto(r.id,'f');if(shot.fresh){r.lat=shot.lat;r.lon=shot.lon;queuePhoto(r.id,'r')}r.hora=`${two(shot.t.getHours())}:${two(shot.t.getMinutes())}`;
 await put('f:'+r.id,blob);await put('t:'+r.id,await toBlob(scaled(cv,300),'image/jpeg',.75));
-if(shot.fresh){await put('r:'+r.id,await toBlob(scaled(shot.bmp,1920),'image/jpeg',.9));await put('m:'+r.id,await toBlob(shot.mini,'image/png'));r.ft=shot.t.getTime();downloadBlob(blob,r.foto)}}
+if(shot.fresh){await put('r:'+r.id,await toBlob(scaled(shot.bmp,1920),'image/jpeg',.9));await put('m:'+r.id,await toBlob(shot.mini,'image/png'));r.ft=shot.t.getTime()}}
 else if(old&&old.foto)r.foto=fileName(r);
 if(old)Object.assign(old,r);else S.rows.push(r);S.rows.sort((a,b)=>a.num-b.num);if(!old)S.projAt=Date.now(),S.projDirty=true;markDirty(r.id);kick();
 const wasEdit=!!old;resetForm();
@@ -327,7 +334,7 @@ else toast(`Árbol ${r.num} guardado en Hoja ${r.hoja} (${c} de ${POR_HOJA})${sh
 finally{$('#bSave').disabled=false}};
 
 function resetForm(){editing=null;shot=null;xyLocked=false;$('#prev').style.display='none';$('#bCam').textContent='Tomar foto del árbol';$('#phHint').textContent='La foto sale con sello: N° de árbol, especie, UTM, altitud, fecha, hora y minimapa.';
-['com','cie','dap','h','obs'].forEach(k=>$('#'+k).value='');['azul','base','fauna','agua','recep','riesgo'].forEach(k=>$('#'+k).checked=false);$('#err').textContent='';
+['com','cie','per','dap','h','obs'].forEach(k=>$('#'+k).value='');perHint();['azul','base','fauna','agua','recep','riesgo'].forEach(k=>$('#'+k).checked=false);$('#err').textContent='';
 if(fix)fillXY(fix);else['x','y','z'].forEach(k=>$('#'+k).value='');$('#bCancel').hidden=$('#bDel').hidden=true;$('#bSave').textContent='Guardar árbol';setNum(nextNum());hojaBar();navCount()}
 $('#bCancel').onclick=()=>{const id=editing;resetForm();show('list');if(id)openDet(id)};
 $('#bDel').onclick=()=>{const r=S.rows.find(o=>o.id===editing);if(!r)return;
@@ -335,7 +342,7 @@ modal(`<h3>¿Eliminar el árbol N° ${esc(r.num)}?</h3><p>Se borran sus datos y 
 $('#mNo').onclick=closeModal;$('#mYes').onclick=async()=>{closeModal();S.rows=S.rows.filter(o=>o.id!==r.id);for(const k of['f:','t:','r:','m:',''])await del(k+r.id);S.dels[r.id]=Date.now();S.pq=S.pq.filter(q=>q.id!==r.id);markDirty(r.id);kick();resetForm();show('list');toast(`Árbol ${r.num} eliminado`)}};
 
 async function editTree(id){const r=S.rows.find(o=>o.id===id);if(!r)return;closeDet();show('reg');resetForm();editing=id;xyLocked=true;
-$('#est').value=r.est||'';setLado(r.lado||'');['com','cie','dap','h','x','y','z','obs'].forEach(k=>$('#'+k).value=r[k]??'');['azul','base','fauna','agua','recep','riesgo'].forEach(k=>$('#'+k).checked=!!r[k]);
+$('#est').value=r.est||'';setLado(r.lado||'');['com','cie','per','dap','h','x','y','z','obs'].forEach(k=>$('#'+k).value=r[k]??'');perHint();['azul','base','fauna','agua','recep','riesgo'].forEach(k=>$('#'+k).checked=!!r[k]);
 setNum(r.num);$('#bCancel').hidden=$('#bDel').hidden=false;$('#bSave').textContent='Guardar cambios';hojaBar();
 let raw=await get('r:'+id);if(!raw&&r.foto&&CFG.url){raw=await cloudPhoto(id,'r');if(raw)await put('r:'+id,raw)}
 if(raw){const mb=await get('m:'+id);let mini=mb?await createImageBitmap(mb):null;if(!mini&&r.lat!=null)mini=await miniMap(r.lat,r.lon);shot={bmp:await createImageBitmap(raw),t:new Date(r.ft||Date.now()),acc:r.acc,mini:mini||offMap(),fresh:false};await redraw();$('#bCam').textContent='Repetir foto';$('#phHint').textContent='El sello se actualiza con los cambios. Puedes repetir la foto.'}
@@ -369,7 +376,7 @@ $('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{S.cur=n+1;touchProj();close
 let detUrl=null;
 async function openDet(id){const rs=[...S.rows].sort((a,b)=>a.num-b.num);const i=rs.findIndex(r=>r.id===id);const r=rs[i];if(!r)return;
 const prev=rs[i-1],next=rs[i+1];
-const rowsD=[['Hoja',`${r.hoja} (${fd(hojaInfo(r.hoja).fecha)})`],['Estación',r.est],['Lado',r.lado==='I'?'Izquierdo':r.lado==='D'?'Derecho':''],['Nombre común',r.com],['Nombre científico',r.cie],['DAP',r.dap!=null?r.dap+' cm':''],['Altura comercial H',r.h!=null?r.h+' m':''],['Coord. X (Este)',r.x!=null?r.x.toFixed(2):''],['Coord. Y (Norte)',r.y!=null?r.y.toFixed(2):''],['Altitud',r.z!=null?r.z+' msnm':''],['Precisión GPS',r.acc!=null?'±'+r.acc.toFixed(1)+' m':''],['Fecha y hora',`${fd(r.fecha)} ${r.hora||''}`],['Observaciones',obsText(r)],['Archivo de foto',r.foto]];
+const rowsD=[['Hoja',`${r.hoja} (${fd(hojaInfo(r.hoja).fecha)})`],['Estación',r.est],['Lado',r.lado==='I'?'Izquierdo':r.lado==='D'?'Derecho':''],['Nombre común',r.com],['Nombre científico',r.cie],['Perímetro',r.per!=null?r.per+' cm':''],['DAP',r.dap!=null?r.dap+' cm'+(r.per!=null?' (perímetro ÷ π)':''):''],['Altura comercial H',r.h!=null?r.h+' m':''],['Coord. X (Este)',r.x!=null?r.x.toFixed(2):''],['Coord. Y (Norte)',r.y!=null?r.y.toFixed(2):''],['Altitud',r.z!=null?r.z+' msnm':''],['Precisión GPS',r.acc!=null?'±'+r.acc.toFixed(1)+' m':''],['Fecha y hora',`${fd(r.fecha)} ${r.hora||''}`],['Observaciones',obsText(r)],['Archivo de foto',r.foto]];
 $('#detIn').innerHTML=`<div class="row" style="margin:0 0 10px"><button class="btn" id="dBack">← Lista</button><button class="btn pri" id="dEdit">Editar</button></div>
 <div class="top" style="margin-bottom:10px"><span class="badge">${esc(r.num)}</span><h2>${esc(r.com)}<br><i class="hint" style="font-size:15px">${esc(r.cie)}</i></h2></div>
 <div id="dImg">${r.foto?'<img alt="Foto del árbol" id="dPic">':'<p class="empty card">Este árbol no tiene foto.</p>'}</div>
@@ -428,22 +435,22 @@ const r0=3+info.length+1;['Hoja','Fecha','Estación inicial','Estación final','
 hs.forEach((n,i)=>{const hi=hojaInfo(n),r=r0+1+i;P(r,0,`Hoja ${n}`,6);links.push({ref:'A'+r,loc:`'Hoja ${n}'!A1`,text:`Hoja ${n}`});P(r,1,fd(hi.fecha),4);P(r,2,hi.ini,4);P(r,3,hi.fin,4);P(r,4,hi.count,4);P(r,5,+inHoja(n).reduce((s,t)=>s+(V(t.dap,t.h)||0),0).toFixed(4),8)});
 sheets.push({name:'Proyecto',xml:sheetXml(c,{cols:[24,34,16,16,12,14],merges:['A1:F1',...info.map((x,i)=>`B${3+i}:F${3+i}`)],links,heights:{1:24}}),rels:relsXml(links)})}
 // Hojas de campo
-for(const n of hs){const hi=hojaInfo(n),rs=inHoja(n).sort((a,b)=>a.num-b.num),c=[],links=[];const P=(r,cc,v,s)=>c.push({r,c:cc,v,s});const NC=14;
+for(const n of hs){const hi=hojaInfo(n),rs=inHoja(n).sort((a,b)=>a.num-b.num),c=[],links=[];const P=(r,cc,v,s)=>c.push({r,c:cc,v,s});const NC=15;
 P(1,0,'ANEXO · FORMATO DE HOJA DE CAMPO — INVENTARIO FORESTAL AL 100%',7);for(let i=1;i<NC;i++)P(1,i,'',7);
 const hb=[['Proyecto Vial:',h.proyecto,'Ruta / Tramo:',h.ruta],['Municipio(s):',h.munis,'Departamento(s):',h.deptos],['Estación Ini./Fin:',`Km ${hi.ini||'______'} a Km ${hi.fin||'______'}`,'Fecha / Hoja N°:',`${fd(hi.fecha)} | ${n} de ${tot}`],['Técnico Forestal:',h.tecnico,'COLPROFORH / GPS:',`N° ${h.colpro||'________'} | UTM WGS84 16N`]];
-const merges=['A1:N1'];
-hb.forEach((x,i)=>{const r=2+i;P(r,0,x[0],11);P(r,1,'',11);P(r,2,x[1],3);for(let k=3;k<6;k++)P(r,k,'',3);P(r,6,x[2],11);P(r,7,'',11);P(r,8,x[3],3);for(let k=9;k<NC;k++)P(r,k,'',3);merges.push(`A${r}:B${r}`,`C${r}:F${r}`,`G${r}:H${r}`,`I${r}:N${r}`)});
-const H=['N° Árbol','Estación (Km)','Lado (I/D)','Nombre Común','DAP (cm)','Alt. H (m)','Coord. X (Este UTM)','Coord. Y (Norte UTM)','Foto','Observaciones (Marca, fauna, riesgo)','Nombre Científico','Altitud (msnm)','Hora','Volumen (m³)'];
+const merges=['A1:O1'];
+hb.forEach((x,i)=>{const r=2+i;P(r,0,x[0],11);P(r,1,'',11);P(r,2,x[1],3);for(let k=3;k<6;k++)P(r,k,'',3);P(r,6,x[2],11);P(r,7,'',11);P(r,8,x[3],3);for(let k=9;k<NC;k++)P(r,k,'',3);merges.push(`A${r}:B${r}`,`C${r}:F${r}`,`G${r}:H${r}`,`I${r}:O${r}`)});
+const H=['N° Árbol','Estación (Km)','Lado (I/D)','Nombre Común','DAP (cm)','Alt. H (m)','Coord. X (Este UTM)','Coord. Y (Norte UTM)','Foto','Observaciones (Marca, fauna, riesgo)','Nombre Científico','Perímetro (cm)','Altitud (msnm)','Hora','Volumen (m³)'];
 const TH=7;H.forEach((t,i)=>P(TH,i,t,2));
 for(let i=0;i<POR_HOJA;i++){const r=TH+1+i,t=rs[i];
 if(!t){for(let k=0;k<NC;k++)P(r,k,'',3);continue}
 P(r,0,t.num,4);P(r,1,t.est,4);P(r,2,t.lado,4);P(r,3,t.com,3);P(r,4,t.dap,4);P(r,5,t.h,10);P(r,6,t.x,5);P(r,7,t.y,5);
 if(t.foto){P(r,8,'Ver foto',6);links.push({ref:'I'+r,target:'fotos/'+t.foto})}else P(r,8,'Sin foto',4);
-P(r,9,obsText(t),3);P(r,10,t.cie,3);P(r,11,t.z,4);P(r,12,t.hora,4);const v=V(t.dap,t.h);P(r,13,v==null?'':+v.toFixed(4),8)}
-const TR=TH+POR_HOJA+1;P(TR,0,`Total hoja: ${rs.length} árbol(es)`,11);for(let k=1;k<13;k++)P(TR,k,'',11);merges.push(`A${TR}:M${TR}`);P(TR,13,+rs.reduce((s,t)=>s+(V(t.dap,t.h)||0),0).toFixed(4),8);
-const RR=TR+1;P(RR,0,'Recordatorio de campo: Límite = Estaca Roja / Anillo Blanco (NO cortar) | Corta = N° Azul/Celeste a 1.30 m + Punto Base | Medir DAP ≥ 10 cm desde lado superior en taludes',9);for(let k=1;k<NC;k++)P(RR,k,'',9);merges.push(`A${RR}:N${RR}`);
-const FR=RR+4;P(FR,0,`Técnico Forestal · COLPROFORH ${h.colpro||''}`,12);for(let k=1;k<4;k++)P(FR,k,'',12);P(FR,5,'Auxiliar de medición',12);for(let k=6;k<9;k++)P(FR,k,'',12);P(FR,10,'Revisado',12);for(let k=11;k<NC;k++)P(FR,k,'',12);merges.push(`A${FR}:D${FR}`,`F${FR}:I${FR}`,`K${FR}:N${FR}`);
-sheets.push({name:`Hoja ${n}`,xml:sheetXml(c,{cols:[8,11,8,18,8,8,13,13,10,32,22,10,8,11],merges,links,heights:{1:24,[TH]:30,[RR]:26},freeze:TH+1}),rels:relsXml(links)})}
+P(r,9,obsText(t),3);P(r,10,t.cie,3);P(r,11,t.per,10);P(r,12,t.z,4);P(r,13,t.hora,4);const v=V(t.dap,t.h);P(r,14,v==null?'':+v.toFixed(4),8)}
+const TR=TH+POR_HOJA+1;P(TR,0,`Total hoja: ${rs.length} árbol(es)`,11);for(let k=1;k<14;k++)P(TR,k,'',11);merges.push(`A${TR}:N${TR}`);P(TR,14,+rs.reduce((s,t)=>s+(V(t.dap,t.h)||0),0).toFixed(4),8);
+const RR=TR+1;P(RR,0,'Recordatorio de campo: Límite = Estaca Roja / Anillo Blanco (NO cortar) | Corta = N° Azul/Celeste a 1.30 m + Punto Base | Medir DAP ≥ 10 cm desde lado superior en taludes',9);for(let k=1;k<NC;k++)P(RR,k,'',9);merges.push(`A${RR}:O${RR}`);
+const FR=RR+4;P(FR,0,`Técnico Forestal · COLPROFORH ${h.colpro||''}`,12);for(let k=1;k<4;k++)P(FR,k,'',12);P(FR,5,'Auxiliar de medición',12);for(let k=6;k<9;k++)P(FR,k,'',12);P(FR,10,'Revisado',12);for(let k=11;k<NC;k++)P(FR,k,'',12);merges.push(`A${FR}:D${FR}`,`F${FR}:I${FR}`,`K${FR}:O${FR}`);
+sheets.push({name:`Hoja ${n}`,xml:sheetXml(c,{cols:[8,11,8,18,8,8,13,13,10,32,22,10,10,8,11],merges,links,heights:{1:24,[TH]:30,[RR]:26},freeze:TH+1}),rels:relsXml(links)})}
 const files=[];
 files.push({name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`});
 files.push({name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`});
