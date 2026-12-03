@@ -131,7 +131,7 @@ nav.bot button[aria-selected=true]{color:var(--forest);border-top-color:var(--fo
   <div class="card">
     <h2 id="listTitle">Árboles inventariados</h2>
     <div class="hint" id="listSub"></div>
-    <div class="row"><button class="btn pri" id="bXls">Exportar Excel</button><button class="btn" id="bNewHoja">Empezar hoja nueva</button></div>
+    <div class="row"><button class="btn pri" id="bPdf">Descargar PDF (formato)</button><button class="btn pri" id="bXls">Exportar Excel</button></div><div class="row" style="margin-top:8px"><button class="btn" id="bNewHoja">Empezar hoja nueva</button></div>
   </div>
   <input id="q" type="search" placeholder="Buscar N° o especie">
   <div id="list"></div>
@@ -536,6 +536,96 @@ async function fromLink(){const m=location.hash.match(/nube=([^&]+)/);if(!m)retu
 try{const c=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(CFG.url===c.u){sync();return}
 modal(`<h3>Conectar este celular</h3><p>Se descargarán el proyecto, los árboles y las fotos guardados en Google Drive para seguir trabajando aquí.</p><div class="row"><button class="btn" id="mNo">Cancelar</button><button class="btn pri" id="mYes">Conectar y descargar</button></div>`);
 $('#mNo').onclick=closeModal;$('#mYes').onclick=async()=>{closeModal();if(await connect(c.u,c.k)){show('list')}}}catch(e){toast('El enlace no es válido.')}}
+
+
+/* ---------- PDF con el formato del Anexo (una página por hoja) ---------- */
+const PW=595.28,PH=841.89,PK=2.8;
+function drawSheet(n,tot){const links=[];const cv=document.createElement('canvas');cv.width=Math.round(PW*PK);cv.height=Math.round(PH*PK);const g=cv.getContext('2d');g.scale(PK,PK);
+const F='Calibri,Carlito,"Segoe UI",Roboto,Arial,sans-serif',DK='#17402f',LG='#eaf4ec',LN='#9fb2c4',INK='#1b1b1b';
+g.fillStyle='#fff';g.fillRect(0,0,PW,PH);g.textBaseline='middle';
+const font=(s,b)=>g.font=`${b?'bold ':''}${s}px ${F}`;
+const fit=(t,w,s,b,ns)=>{t=String(t??'');font(s,b);while(!ns&&g.measureText(t).width>w&&s>5){s-=.25;font(s,b)}if(g.measureText(t).width>w){while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);t+='…'}return t};
+const txt=(t,x,y,w,s,b,al='left',col=INK,ns)=>{const tt=fit(t,w,s,b,ns);g.fillStyle=col;g.textAlign=al;g.fillText(tt,al==='center'?x+w/2:al==='right'?x+w:x,y)};
+const L=44,R=552,hd=S.hdr,hi=hojaInfo(n),rs=inHoja(n).sort((a,b)=>a.num-b.num);
+// encabezado de página
+font(7.5,true);const t1='MANUAL PRÁCTICO DE CAMPO',t2='  |  Marcación e Inventario Forestal en Proyectos Carreteros (ICF / SIT)';
+font(7.5,false);const w2=g.measureText(t2).width;font(7.5,true);const w1=g.measureText(t1).width;
+g.fillStyle=INK;g.textAlign='left';g.fillText(t1,R-w1-w2,74);font(7.5,false);g.fillText(t2,R-w2,74);
+g.strokeStyle='#b7d3c2';g.lineWidth=.6;g.beginPath();g.moveTo(L,82);g.lineTo(R,82);g.stroke();
+// banda de título
+g.fillStyle='#eef5f1';g.fillRect(L,88,R-L,28);g.fillStyle=DK;g.fillRect(L,88,50,28);
+font(11.5,true);g.fillStyle='#fff';g.textAlign='center';g.fillText('ANEXO',L+25,102);g.fillStyle=DK;g.textAlign='left';g.fillText('FORMATO DE HOJA DE CAMPO — INVENTARIO FORESTAL AL 100%',L+58,102);
+g.strokeStyle=DK;g.lineWidth=1.2;g.beginPath();g.moveTo(L,116.5);g.lineTo(R,116.5);g.stroke();
+// tabla de encabezado
+const hx=[L,132,296,388,R],hy=134,rh=20;
+const HB=[['Proyecto Vial:',hd.proyecto,'Ruta / Tramo:',hd.ruta],['Municipio(s):',hd.munis,'Departamento(s):',hd.deptos],['Estación Ini./Fin:',`Km ${hi.ini||'______'} a Km ${hi.fin||'______'}`,'Fecha / Hoja N°:',`${fd(hi.fecha)}  |  ${n} de ${tot}`],['Técnico Forestal:',hd.tecnico,'COLPROFORH / GPS:',`N° ${hd.colpro||'________'}  |  UTM WGS84 16N`]];
+HB.forEach((row,i)=>{const y=hy+i*rh;[0,2].forEach(c=>{g.fillStyle=LG;g.fillRect(hx[c],y,hx[c+1]-hx[c],rh)});
+row.forEach((v,c)=>txt(v,hx[c]+5,y+rh/2,hx[c+1]-hx[c]-10,c%2?7.5:7.5,c%2===0,'left',c%2?INK:DK))});
+g.strokeStyle='#3d4a44';g.lineWidth=.6;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(L,hy+i*rh);g.lineTo(R,hy+i*rh);g.stroke()}hx.forEach(x=>{g.beginPath();g.moveTo(x,hy);g.lineTo(x,hy+4*rh);g.stroke()});
+// tabla principal
+const cx=[L,80,132,170,250,286,328,392,462,R],ty=232,thh=24,nr=POR_HOJA,rH=(710-ty-thh)/nr;
+g.fillStyle=DK;g.fillRect(L,ty,R-L,thh);
+const TH=[['N°','Árbol'],['Estación','(Km)'],['Lado','(I/D)'],['Nombre','Común'],['DAP','(cm)'],['Alt. H','(m)'],['Coord. X','(Este UTM)'],['Coord. Y','(Norte UTM)'],['Foto / Observaciones','(Marca, fauna, riesgo)']];
+TH.forEach((l,i)=>{txt(l[0],cx[i]+2,ty+8,cx[i+1]-cx[i]-4,6.8,true,'center','#fff');txt(l[1],cx[i]+2,ty+17,cx[i+1]-cx[i]-4,6.8,true,'center','#fff')});
+const fmtN=v=>v==null||v===''?'':Math.round(+v).toLocaleString('en-US');
+for(let i=0;i<nr;i++){const y=ty+thh+i*rH;if(i%2===0){g.fillStyle='#f3f8fc';g.fillRect(L,y,R-L,rH)}const t=rs[i];if(!t)continue;const m=y+rH/2;
+txt(t.num,cx[0]+2,m,cx[1]-cx[0]-4,7.5,false,'center');txt(t.est,cx[1]+2,m,cx[2]-cx[1]-4,7.5,false,'center');txt(t.lado,cx[2]+2,m,cx[3]-cx[2]-4,7.5,false,'center');
+txt(t.com,cx[3]+3,m,cx[4]-cx[3]-6,7.5,false);txt(t.dap,cx[4]+2,m,cx[5]-cx[4]-4,7.5,false,'center');txt(t.h!=null?(+t.h).toFixed(1):'',cx[5]+2,m,cx[6]-cx[5]-4,7.5,false,'center');
+txt(fmtN(t.x),cx[6]+3,m,cx[7]-cx[6]-6,7.5,false);txt(fmtN(t.y),cx[7]+3,m,cx[8]-cx[7]-6,7.5,false);
+const ob=obsText(t),ox=cx[8]+3,ow=cx[9]-cx[8]-6;let vw=0;
+if(t.foto){font(6.8,true);vw=g.measureText('Ver foto').width;g.fillStyle='#0563c1';g.textAlign='left';const fy=ob?m-3.6:m;g.fillText('Ver foto',ox,fy);g.strokeStyle='#0563c1';g.lineWidth=.4;g.beginPath();g.moveTo(ox,fy+3.4);g.lineTo(ox+vw,fy+3.4);g.stroke();links.push({r:[cx[8],y,cx[9]-cx[8],rH],id:t.id})}
+if(ob){font(6.5,false);const W1=t.foto?ow:ow;const lines=[''];for(const w of ob.split(' ')){const cur=lines[lines.length-1],tr=cur?cur+' '+w:w;if(g.measureText(tr).width>W1&&cur){if(lines.length===2){lines[1]+=' '+w;continue}lines.push(w)}else lines[lines.length-1]=tr}
+if(t.foto)txt(lines.join(' '),ox,m+3.6,ow,6.5,false,'left',INK,1);else if(lines.length===1)txt(lines[0],ox,m,ow,6.5,false);else{txt(lines[0],ox,m-3.6,ow,6.5,false,'left',INK,1);txt(lines[1],ox,m+3.6,ow,6.5,false,'left',INK,1)}}}
+g.strokeStyle=LN;g.lineWidth=.5;for(let i=0;i<=nr;i++){const y=ty+thh+i*rH;g.beginPath();g.moveTo(L,y);g.lineTo(R,y);g.stroke()}
+cx.forEach(x=>{g.beginPath();g.moveTo(x,ty+thh);g.lineTo(x,ty+thh+nr*rH);g.stroke()});g.strokeStyle='#5d6f80';g.strokeRect(L,ty,R-L,thh+nr*rH);
+// recordatorio
+const ry=726;font(7,true);const lab='Recordatorio de campo: ';const lw=g.measureText(lab).width;g.fillStyle=INK;g.textAlign='left';g.fillText(lab,L,ry);
+font(7,false);const rem='Límite = Estaca Roja / Anillo Blanco (NO cortar)  |  Corta = N° Azul/Celeste a 1.30 m + Punto Base  |  Medir DAP ≥ 10 cm desde lado superior en taludes';
+let line='',x=L+lw,yy=ry;for(const w of rem.split(' ')){const tr=line?line+' '+w:w;if(g.measureText(tr).width>R-x){g.fillText(line,x,yy);line=w;x=L;yy+=10}else line=tr}g.fillText(line,x,yy);
+// pie
+g.strokeStyle='#b7d3c2';g.lineWidth=.6;g.beginPath();g.moveTo(L,760);g.lineTo(R,760);g.stroke();
+font(7.5,false);g.fillStyle='#444';g.textAlign='right';g.fillText(`${hd.ruta||hd.proyecto||'Inventario forestal'}  —  Hoja ${n} de ${tot}  ·  ${rs.length} árbol(es)`,R,772);
+return{cv,links}}
+
+async function drawPhotoPage(list,k,K){const cv=document.createElement('canvas');cv.width=Math.round(PW*PK);cv.height=Math.round(PH*PK);const g=cv.getContext('2d');g.scale(PK,PK);
+const F='Calibri,Carlito,"Segoe UI",Roboto,Arial,sans-serif',DK='#17402f',INK='#1b1b1b',L=44,R=552,links=[];g.textBaseline='middle';const font=(s,b)=>g.font=`${b?'bold ':''}${s}px ${F}`;
+g.fillStyle='#fff';g.fillRect(0,0,PW,PH);
+font(7.5,true);const t1='MANUAL PRÁCTICO DE CAMPO',t2='  |  Marcación e Inventario Forestal en Proyectos Carreteros (ICF / SIT)';font(7.5,false);const w2=g.measureText(t2).width;font(7.5,true);const w1=g.measureText(t1).width;
+g.fillStyle=INK;g.textAlign='left';g.fillText(t1,R-w1-w2,74);font(7.5,false);g.fillText(t2,R-w2,74);g.strokeStyle='#b7d3c2';g.lineWidth=.6;g.beginPath();g.moveTo(L,82);g.lineTo(R,82);g.stroke();
+g.fillStyle='#eef5f1';g.fillRect(L,88,R-L,28);g.fillStyle=DK;g.fillRect(L,88,50,28);font(11.5,true);g.fillStyle='#fff';g.textAlign='center';g.fillText('ANEXO',L+25,102);g.fillStyle=DK;g.textAlign='left';g.fillText('REGISTRO FOTOGRÁFICO GEORREFERENCIADO',L+58,102);
+g.strokeStyle=DK;g.lineWidth=1.2;g.beginPath();g.moveTo(L,116.5);g.lineTo(R,116.5);g.stroke();
+const gap=12,cw=(R-L-gap)/2,top=130,ch=(745-top-gap)/2,capH=26,boxH=ch-capH;
+for(let i=0;i<list.length;i++){const r=list[i],x=L+(i%2)*(cw+gap),y=top+Math.floor(i/2)*(ch+gap);
+g.fillStyle='#f2f4f3';g.fillRect(x,y,cw,boxH);const b=await getFoto(r.id);
+if(b){const bmp=await createImageBitmap(b);const s=Math.min(cw/bmp.width,boxH/bmp.height),w=bmp.width*s,hh=bmp.height*s;g.drawImage(bmp,x+(cw-w)/2,y+(boxH-hh)/2,w,hh);bmp.close&&bmp.close()}
+g.strokeStyle='#9fb2c4';g.lineWidth=.5;g.strokeRect(x,y,cw,ch);g.fillStyle='#eaf4ec';g.fillRect(x,y+boxH,cw,capH);g.strokeRect(x,y+boxH,cw,capH);
+font(8,true);g.fillStyle=DK;g.textAlign='left';let cap=`Árbol N° ${r.num} · ${r.com||''}`;while(g.measureText(cap).width>cw-70&&cap.length>3)cap=cap.slice(0,-2)+'…';g.fillText(cap,x+5,y+boxH+8.5);
+font(7,false);g.fillStyle=INK;g.fillText(`Est. ${r.est||'—'} ${r.lado||''} · DAP ${r.dap??'—'} cm · ${r.cie||''}`.slice(0,70),x+5,y+boxH+18.5);
+font(7.5,true);g.fillStyle='#0563c1';g.textAlign='right';const bt=`↩ Hoja ${r.hoja}`;g.fillText(bt,x+cw-5,y+boxH+8.5);const bw=g.measureText(bt).width;
+links.push({r:[x+cw-bw-10,y+boxH,bw+10,capH],hoja:r.hoja})}
+g.strokeStyle='#b7d3c2';g.lineWidth=.6;g.beginPath();g.moveTo(L,760);g.lineTo(R,760);g.stroke();font(7.5,false);g.fillStyle='#444';g.textAlign='right';
+g.fillText(`${S.hdr.ruta||S.hdr.proyecto||'Inventario forestal'}  —  Anexo fotográfico ${k} de ${K}`,R,772);return{cv,links}}
+function makePdf(imgs){const parts=[],offs=[];let off=0;const push=x=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);off+=u.length};
+push('%PDF-1.4\n');const N=imgs.length;let nid=3+3*N;const ann=imgs.map(im=>(im.links||[]).map(l=>({...l,oid:nid++})));const M=nid;
+offs[1]=off;push('1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
+offs[2]=off;push(`2 0 obj\n<</Type/Pages/Kids[${imgs.map((_,i)=>`${3+3*i} 0 R`).join(' ')}]/Count ${N}>>\nendobj\n`);
+imgs.forEach((im,i)=>{const pid=3+3*i,cid=pid+1,iid=pid+2;const cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
+offs[pid]=off;push(`${pid} 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${PW} ${PH}]/Resources<</XObject<</Im0 ${iid} 0 R>>>>/Contents ${cid} 0 R${ann[i].length?`/Annots[${ann[i].map(a=>a.oid+' 0 R').join(' ')}]`:''}>>\nendobj\n`);
+offs[cid]=off;push(`${cid} 0 obj\n<</Length ${cs.length}>>\nstream\n${cs}\nendstream\nendobj\n`);
+offs[iid]=off;push(`${iid} 0 obj\n<</Type/XObject/Subtype/Image/Width ${im.w}/Height ${im.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${im.u8.length}>>\nstream\n`);push(im.u8);push('\nendstream\nendobj\n')});
+ann.forEach(list=>list.forEach(a=>{const[x,y,w,hh]=a.r;offs[a.oid]=off;push(`${a.oid} 0 obj\n<</Type/Annot/Subtype/Link/Rect[${x.toFixed(2)} ${(PH-y-hh).toFixed(2)} ${(x+w).toFixed(2)} ${(PH-y).toFixed(2)}]/Border[0 0 0]/Dest[${3+3*a.to} 0 R/XYZ 0 ${PH} null]>>\nendobj\n`)}));
+const xo=off;let x=`xref\n0 ${M}\n0000000000 65535 f \n`;for(let i=1;i<M;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+push(x+`trailer\n<</Size ${M}/Root 1 0 R>>\nstartxref\n${xo}\n%%EOF\n`);return new Blob(parts,{type:'application/pdf'})}
+async function deliver(blob,name,title,info){try{const file=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){modal(`<h3>${esc(title)}</h3><p>${esc(info)} · ${(blob.size/1048576).toFixed(1)} MB</p><div class="row"><button class="btn pri" id="mDl">Guardar en el teléfono</button><button class="btn" id="mSh">Compartir</button></div>`);$('#mDl').onclick=()=>{closeModal();downloadBlob(blob,name);toast('Guardado en Descargas')};$('#mSh').onclick=async()=>{closeModal();try{await navigator.share({files:[file],title:name})}catch(e){}};return}}catch(e){}
+downloadBlob(blob,name);toast('Guardado en Descargas')}
+$('#bPdf').onclick=async()=>{if(!S.rows.length){toast('No hay árboles para el PDF.');return}const b=$('#bPdf');b.disabled=true;b.textContent='Preparando…';
+try{const hs=hojaNums(),imgs=[];const fotos=S.rows.filter(r=>r.foto).sort((a,b)=>a.num-b.num);const PPP=4,K=Math.ceil(fotos.length/PPP);
+const pageOfPhoto={};fotos.forEach((r,i)=>pageOfPhoto[r.id]=hs.length+Math.floor(i/PPP));const pageOfHoja={};hs.forEach((n,i)=>pageOfHoja[n]=i);
+for(const n of hs){b.textContent=`Hoja ${n}…`;const{cv,links}=drawSheet(n,hs.length);const bl=await toBlob(cv,'image/jpeg',.9);imgs.push({u8:new Uint8Array(await bl.arrayBuffer()),w:cv.width,h:cv.height,links:links.filter(l=>pageOfPhoto[l.id]!=null).map(l=>({r:l.r,to:pageOfPhoto[l.id]}))})}
+for(let k=0;k<K;k++){b.textContent=`Fotos ${k+1} de ${K}…`;const{cv,links}=await drawPhotoPage(fotos.slice(k*PPP,k*PPP+PPP),k+1,K);const bl=await toBlob(cv,'image/jpeg',.85);imgs.push({u8:new Uint8Array(await bl.arrayBuffer()),w:cv.width,h:cv.height,links:links.map(l=>({r:l.r,to:pageOfHoja[l.hoja]}))})}
+const base=('Hojas_de_campo_'+(S.hdr.ruta||S.hdr.proyecto||'')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_').replace(/_+$/,'').slice(0,50);
+await deliver(makePdf(imgs),`${base}_${today()}.pdf`,'PDF listo',`${hs.length} hoja(s) · ${S.rows.length} árboles · ${fotos.length} fotos`)}
+catch(e){toast('No se pudo generar el PDF')}finally{b.disabled=false;b.textContent='Descargar PDF (formato)'}};
 
 /* ---------- inicio ---------- */
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});

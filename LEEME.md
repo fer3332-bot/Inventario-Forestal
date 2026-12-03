@@ -7,6 +7,7 @@ App para el celular que llena el formato del Anexo del manual.
   La foto sale con sello: N° de árbol, especie, DAP, UTM, altitud, fecha, hora, técnico y minimapa.
   Cada hoja lleva 20 árboles; al completarla, la app avisa que se sigue en la siguiente.
 - **Árboles**: lista por hoja. Toca un árbol para ver su ficha con la foto y editarlo.
+- **Descargar PDF (formato)**: un solo PDF con todas las hojas trabajadas, una página por hoja con el diseño y las columnas del Anexo, y al final el anexo fotográfico (4 fotos por página). "Ver foto" lleva a la foto y "↩ Hoja N" regresa a la hoja.
 - **Exportar Excel**: .zip con el Excel ("Proyecto" + "Hoja 1", "Hoja 2"…) y la carpeta `fotos`. Descomprímelo y abre el Excel.
 
 ---
